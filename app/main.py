@@ -9,8 +9,8 @@ from app.routers import cart, chat, products, users
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    init_db()
-    yield
+    init_db()   # Set up the stockroom before opening
+    yield       # Shop is now OPEN for customers
 
 
 app = FastAPI(title="ShopFast API", version="1.0.0", lifespan=lifespan)

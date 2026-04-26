@@ -94,7 +94,8 @@ export default function CategoriesPage() {
         </nav>
       </aside>
 
-      {/* ── MAIN CONTENT ── */}
+      {/* ── MAIN CONTENT ── */} 
+      
       <main className="flex-1 overflow-y-auto p-6 bg-gray-50">
         <div className="mb-5">
           <h1 className="text-lg font-semibold text-gray-800">Categories</h1>

@@ -78,7 +78,7 @@ uvicorn main:app --reload
 If you get the "port already in use" error, port 8000 has a stale process. Fix it with one of these:
 
 Option A — use a different port:
-uvicorn main:app --reload --port 8080
+uvicorn main:app --reload --port 
 
 Option B — kill whatever is on 8000 (run in PowerShell as Admin):
 # Find the PID
@@ -170,7 +170,7 @@ main.py  ← thin root shim: re-exports `app` and `cart` for backward compat
 
 ---
 
-## Frontend Pages
+## Frontend Pa8080ges
 
 | Route      | Page           | Description                                  |
 |------------|----------------|----------------------------------------------|

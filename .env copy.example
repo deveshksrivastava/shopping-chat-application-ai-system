@@ -1,0 +1,12 @@
+# ── Azure OpenAI (preferred) ─────────────────────────────────────────────────
+# Endpoint from: Azure Portal → your Azure OpenAI resource → Keys and Endpoint
+AZURE_OPENAI_ENDPOINT=https://lession1openai.openai.azure.com/
+AZURE_OPENAI_API_KEY=3ssdsds6VOH7zAoIu1y8J0RJaVAXgaDfxadZgFjQgQ2Cx2HitWWrNQszFqJQQJ99BJACmepeSXJ3w3AAABACOGV1Vx
+# Deployment name you created in Azure OpenAI Studio (e.g. gpt-4o, gpt-35-turbo)
+AZURE_OPENAI_DEPLOYMENT=gpt-4o-mini
+# API version – use latest stable
+AZURE_OPENAI_API_VERSION=2024-02-01
+
+
+# ── OpenAI fallback (if Azure is not configured) ──────────────────────────────
+OPENAI_API_KEY='sk-projnXTnrHk4kpKkAUFk8eWW7GPQ-uQaak29kRJPHIDyTl2d7HmctN2nsIs3x7RsCBdkNEC_vF-T3Blb'

@@ -311,7 +311,7 @@ export default function CategoriesPage() {
             {/* Panel body */}
             <div className="flex-1 overflow-y-auto p-6">
               <div className="mb-5">
-                <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1.5">Description</p>
+                <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1.5">Descriptionsssss</p>
                 <p className="text-sm text-gray-600 leading-relaxed">{activeCategory.description}</p>
               </div>
 

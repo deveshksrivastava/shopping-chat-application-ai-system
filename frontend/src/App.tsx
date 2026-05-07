@@ -12,6 +12,7 @@ import DashboardPage from './pages/DashboardPage';
 import ProjectDetailPage from './pages/ProjectDetailPage';
 import CategoriesPage from './pages/CategoriesPage';
 import CataloguePage from './pages/CataloguePage';
+import CategoriesPageDemo from './pages/CategoriesPage_Demo';
 import { fetchCart } from './api/cart';
 
 function ProtectedRoute({ isLoggedIn, children }: { isLoggedIn: boolean; children: React.ReactNode }) {
@@ -49,6 +50,7 @@ export default function App() {
         <Route path="/project/:slug" element={<ProtectedRoute isLoggedIn={isLoggedIn}><ProjectDetailPage /></ProtectedRoute>} />
         <Route path="/categories" element={<ProtectedRoute isLoggedIn={isLoggedIn}><CategoriesPage /></ProtectedRoute>} />
         <Route path="/catalogue" element={<ProtectedRoute isLoggedIn={isLoggedIn}><CataloguePage onCartChange={refreshCartCount} /></ProtectedRoute>} />
+        <Route path="/categories-demo" element={<ProtectedRoute isLoggedIn={isLoggedIn}><CategoriesPageDemo /></ProtectedRoute>} />
         <Route path="/products" element={<ProtectedRoute isLoggedIn={isLoggedIn}><ProductsPage onCartChange={refreshCartCount} /></ProtectedRoute>} />
         <Route path="/cart" element={<ProtectedRoute isLoggedIn={isLoggedIn}><CartPage /></ProtectedRoute>} />
         <Route path="/users" element={<ProtectedRoute isLoggedIn={isLoggedIn}><UsersPage /></ProtectedRoute>} />

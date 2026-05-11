@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CATEGORIES, type Category, type TableRow } from '../data/categories';
+import SchemaDesing from './SchemaDesing';
 
 export default function CategoriesPageDemo() {
   const [activeCategory, setActiveCategory] = useState<Category | null>(null);
   const [activeModal, setActiveModal] = useState<'products' | 'sales' | null>(null);
   const [transposed, setTransposed] = useState(false);
+  const [schemaOpen, setSchemaOpen] = useState<'data' | 'schema' | null>(null);
 
   function closePanel() {
     setActiveCategory(null);
@@ -103,42 +105,23 @@ export default function CategoriesPageDemo() {
         </div>
 
         <div className="flex flex-nowrap gap-4 overflow-x-auto pb-2">
-          {CATEGORIES.map((category) => (
-            <div
-              key={category.id}
-              onClick={() => setActiveCategory(category)}
-              className={`w-44 flex-shrink-0 bg-white rounded-xl border p-5 cursor-pointer hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 ${
-                activeCategory?.id === category.id
-                  ? 'border-indigo-400 shadow-md'
-                  : 'border-gray-200'
-              }`}
-            >
-              <div className="flex items-start justify-between mb-3">
-                <div
-                  className="w-9 h-9 rounded-lg flex items-center justify-center text-lg"
-                  style={{ backgroundColor: `${category.color}20` }}
-                >
-                  {category.icon}
-                </div>
-                <span
-                  className={`text-xs font-medium px-2 py-0.5 rounded-full ${
-                    category.status === 'Active'
-                      ? 'bg-green-100 text-green-700'
-                      : 'bg-gray-100 text-gray-500'
-                  }`}
-                >
-                  {category.status}
-                </span>
-              </div>
-              <h3 className="font-semibold text-gray-800 text-sm mb-1">{category.name}</h3>
-              <p className="text-xs text-gray-500 mb-3 leading-relaxed line-clamp-2">{category.description}</p>
-              <div className="flex items-center gap-1.5">
-                <div className="w-2 h-2 rounded-full" style={{ backgroundColor: category.color }} />
-                <span className="text-xs text-gray-400">{category.itemCount} items</span>
-              </div>
-            </div>
-          ))}
+          <button
+            onClick={() => setSchemaOpen('schema')}
+            className="flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700 transition shrink-0"
+          >
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+            </svg>
+            Open Schema
+          </button>
         </div>
+
+        <SchemaDesing
+          isOpen={schemaOpen}
+          onClose={() => setSchemaOpen(null)}
+          selectedItem={activeCategory ?? undefined}
+        />
+         
       </main>
 
       {/* ── OVERLAY ── */}

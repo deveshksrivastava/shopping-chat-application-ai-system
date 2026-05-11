@@ -15,6 +15,8 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
   const [datasetSchema, setDatasetSchema] = useState<Record<string, any>[]>([]);
   const [isTransposed, setIsTransposed] = useState(false);
   const [transposedData, setTransposedData] = useState<TransposedRow[]>([]);
+  const [activeRowKey, setActiveRowKey] = useState<string | null>(null);
+  const [activeColIndex, setActiveColIndex] = useState<number | null>(null);
 
   const label = selectedItem?.title ?? selectedItem?.name ?? '';
 
@@ -30,6 +32,11 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
   useEffect(() => {
     if (isOpen) handleGetDatasetSchema();
   }, [isOpen]);
+
+  useEffect(() => {
+    setActiveRowKey(null);
+    setActiveColIndex(null);
+  }, [isTransposed]);
 
   const handleGetDatasetSchema = async () => {
     try {
@@ -66,7 +73,7 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
           onClick={onClose}
           style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#888', fontSize: '16px', lineHeight: 1, padding: '2px 6px' }}
         >
-          ✕XXXXXXX88888
+          ✕
         </button>
       </div>
 
@@ -104,14 +111,25 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
             </thead>
             <tbody>
               {datasetSchema.map((row, rowIndex) => (
-                <tr key={rowIndex} className="hover:bg-gray-50 even:bg-gray-50/50">
+                <tr
+                  key={rowIndex}
+                  onClick={() => setActiveRowKey((prev) => prev === String(rowIndex) ? null : String(rowIndex))}
+                  className="cursor-pointer"
+                >
                   {Object.values(row).map((value: any, colIndex) => {
                     const text = value != null ? String(value) : '-';
+                    const isActive = activeRowKey === String(rowIndex);
+                    const hasSelection = activeRowKey !== null;
+                    const cellBg = colIndex === 0
+                      ? 'bg-[#F2F5FF]'
+                      : hasSelection
+                        ? isActive ? 'bg-blue-50' : 'bg-white'
+                        : '';
                     return (
                       <td
                         key={`${rowIndex}-${colIndex}`}
-                        className={`border border-gray-300 px-4 py-2 text-xs whitespace-nowrap ${
-                          colIndex === 0 ? 'bg-[#F2F5FF] text-right w-20 font-medium' : ''
+                        className={`border border-gray-300 px-4 py-2 text-xs whitespace-nowrap ${cellBg} ${
+                          colIndex === 0 ? 'text-right w-20 font-medium' : ''
                         }`}
                         title={text}
                       >
@@ -134,7 +152,17 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
               <tr>
                 <th className="border-0 bg-white px-4 py-2" />
                 {transposedData[0]?.values.map((value, index) => (
-                  <th key={`header-${index}`} className="border border-gray-300 px-4 py-2 text-xs font-medium whitespace-nowrap">
+                  <th
+                    key={`header-${index}`}
+                    onClick={() => setActiveColIndex((prev) => prev === index ? null : index)}
+                    className={`border border-gray-300 px-4 py-2 text-xs font-medium whitespace-nowrap cursor-pointer ${
+                      activeColIndex === null
+                        ? 'hover:bg-gray-200'
+                        : activeColIndex === index
+                        ? 'bg-blue-100 ring-1 ring-inset ring-blue-300'
+                        : 'bg-white'
+                    }`}
+                  >
                     {value ?? '-'}
                   </th>
                 ))}
@@ -151,7 +179,14 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                     return (
                       <td
                         key={`${row.field}-${valueIndex}`}
-                        className="border border-gray-300 px-4 py-2 text-xs whitespace-nowrap"
+                        onClick={() => setActiveColIndex((prev) => prev === valueIndex ? null : valueIndex)}
+                        className={`border border-gray-300 px-4 py-2 text-xs whitespace-nowrap cursor-pointer ${
+                          activeColIndex === null
+                            ? ''
+                            : activeColIndex === valueIndex
+                            ? 'bg-blue-50 ring-1 ring-inset ring-blue-300'
+                            : 'bg-white'
+                        }`}
                         title={text}
                       >
                         {text.length > 20 ? `${text.slice(0, 20)}...` : text}

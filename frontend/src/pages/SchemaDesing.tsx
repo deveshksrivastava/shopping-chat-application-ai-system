@@ -278,7 +278,7 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                   </tr>
                 </thead>
                 <tbody>
-                  {transposedData.map((row, rowIndex) => (
+                  {transposedData.map((row, rowIndex) => rowIndex === 0 ? null : (
                     <tr key={row.field || rowIndex}>
                       <td style={{ textAlign: 'right', width: '160px', minWidth: '160px', maxWidth: '160px' }} className="border-b border-b-gray-100 border-r border-r-gray-200 border-l border-l-gray-200 px-4 py-2.5 text-xs font-normal truncate text-gray-700 bg-white" title={formatFieldName(row.field)}>
                         {formatFieldName(row.field)}

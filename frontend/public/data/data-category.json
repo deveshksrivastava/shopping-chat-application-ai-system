@@ -3,6 +3,106 @@
   "result": [
     {
       "Name": "Customer ID888",
+      "Description": "Unique identifier assigned to each customer.Code representing the subscribed product or service.Code representing the subscribed product or service.Code representing the subscribed product or service.",
+      "Type": "string",
+      "Source Name": "CRM System",
+      "Unit": "",
+      "Reference Flag": "Yes",
+      "Critical Data Element Flag": "Yes",
+      "Special Handling Category": "Confidential"
+    },
+    {
+      "Name": "Account Balance",
+      "Description": "Current available balance in the customer account.",
+      "Type": "",
+      "Source Name": "Core Banking System",
+      "Unit": "GBP",
+      "Reference Flag": "No",
+      "Critical Data Element Flag": "Yes",
+      "Special Handling Category": "Financial"
+    },
+    {
+      "Name": "Email Address",
+      "Description": "Primary email address of the customer.",
+      "Type": "string",
+      "Source Name": "Customer Portal",
+      "Unit": "N/A",
+      "Reference Flag": "No",
+      "Critical Data Element Flag": "Yes",
+      "Special Handling Category": "PII"
+    },
+    {
+      "Name": "Meter Reading",
+      "Description": "Latest recorded meter reading value.",
+      "Type": "number",
+      "Source Name": "Meter Data Platform",
+      "Unit": "kWh",
+      "Reference Flag": "No",
+      "Critical Data Element Flag": "Yes",
+      "Special Handling Category": "Operational"
+    },
+    {
+      "Name": "Transaction Date",
+      "Description": "Date and time when the transaction was completed.",
+      "Type": "datetime",
+      "Source Name": "Payment Gateway",
+      "Unit": "UTC",
+      "Reference Flag": "No",
+      "Critical Data Element Flag": "Yes",
+      "Special Handling Category": "Financial"
+    },
+    {
+      "Name": "Country Code",
+      "Description": "ISO country code used for customer location.",
+      "Type": "string",
+      "Source Name": "Reference Data Store",
+      "Unit": "N/A",
+      "Reference Flag": "Yes",
+      "Critical Data Element Flag": "No",
+      "Special Handling Category": "Reference Data"
+    },
+    {
+      "Name": "Product Code",
+      "Description": "Code representing the subscribed product or service.",
+      "Type": "string",
+      "Source Name": "Product Catalogue",
+      "Unit": "N/A",
+      "Reference Flag": "Yes",
+      "Critical Data Element Flag": "No",
+      "Special Handling Category": "Reference Data"
+    },
+    {
+      "Name": "National Insurance Number",
+      "Description": "Government-issued identifier used for UK employment and tax records.",
+      "Type": "string",
+      "Source Name": "HR System",
+      "Unit": "N/A",
+      "Reference Flag": "No",
+      "Critical Data Element Flag": "Yes",
+      "Special Handling Category": "Sensitive PII"
+    },
+    {
+      "Name": "Service Start Date",
+      "Description": "Date when the customer service became active.",
+      "Type": "date",
+      "Source Name": "Billing System",
+      "Unit": "N/A",
+      "Reference Flag": "No",
+      "Critical Data Element Flag": "No",
+      "Special Handling Category": "Operational"
+    },
+    {
+      "Name": "Load Forecast",
+      "Description": "Predicted energy load for a specific time period.",
+      "Type": "decimal",
+      "Source Name": "Forecasting Engine",
+      "Unit": "MW",
+      "Reference Flag": "No",
+      "Critical Data Element Flag": "Yes",
+      "Special Handling Category": "Operational"
+    },
+     {
+      "Name": "Customer ID888",
       "Description": "Unique identifier assigned to each customer.",
       "Type": "string",
       "Source Name": "CRM System",
@@ -64,6 +164,105 @@
     {
       "Name": "Product Code",
       "Description": "Code representing the subscribed product or service.",
+      "Type": "string",
+      "Source Name": "Product Catalogue",
+      "Unit": "N/A",
+      "Reference Flag": "Yes",
+      "Critical Data Element Flag": "No",
+      "Special Handling Category": "Reference Data"
+    },
+    {
+      "Name": "National Insurance Number",
+      "Description": "Government-issued identifier used for UK employment and tax records.",
+      "Type": "string",
+      "Source Name": "HR System",
+      "Unit": "N/A",
+      "Reference Flag": "No",
+      "Critical Data Element Flag": "Yes",
+      "Special Handling Category": "Sensitive PII"
+    },
+    {
+      "Name": "Service Start Date",
+      "Description": "Date when the customer service became active.",
+      "Type": "date",
+      "Source Name": "Billing System",
+      "Unit": "N/A",
+      "Reference Flag": "No",
+      "Critical Data Element Flag": "No",
+      "Special Handling Category": "Operational"
+    },
+    {
+      "Name": "Load Forecast",
+      "Description": "Predicted energy load for a specific time period.",
+      "Type": "decimal",
+      "Source Name": "Forecasting Engine",
+      "Unit": "MW",
+      "Reference Flag": "No",
+      "Critical Data Element Flag": "Yes",
+      "Special Handling Category": "Operational"
+    }, {
+      "Name": "Customer ID888",
+      "Description": "Unique identifier assigned to each customer.",
+      "Type": "string",
+      "Source Name": "CRM System",
+      "Unit": "",
+      "Reference Flag": "Yes",
+      "Critical Data Element Flag": "Yes",
+      "Special Handling Category": "Confidential"
+    },
+    {
+      "Name": "Account Balance",
+      "Description": "Current available balance in the customer account.",
+      "Type": "",
+      "Source Name": "Core Banking System",
+      "Unit": "GBP",
+      "Reference Flag": "No",
+      "Critical Data Element Flag": "Yes",
+      "Special Handling Category": "Financial"
+    },
+    {
+      "Name": "Email Address",
+      "Description": "Primary email address of the customer.",
+      "Type": "string",
+      "Source Name": "Customer Portal",
+      "Unit": "N/A",
+      "Reference Flag": "No",
+      "Critical Data Element Flag": "Yes",
+      "Special Handling Category": "PII"
+    },
+    {
+      "Name": "Meter Reading",
+      "Description": "Latest recorded meter reading value.",
+      "Type": "number",
+      "Source Name": "Meter Data Platform",
+      "Unit": "kWh",
+      "Reference Flag": "No",
+      "Critical Data Element Flag": "Yes",
+      "Special Handling Category": "Operational"
+    },
+    {
+      "Name": "Transaction Date",
+      "Description": "Date and time when the transaction was completed.",
+      "Type": "datetime",
+      "Source Name": "Payment Gateway",
+      "Unit": "UTC",
+      "Reference Flag": "No",
+      "Critical Data Element Flag": "Yes",
+      "Special Handling Category": "Financial"
+    },
+    {
+      "Name": "Country Code",
+      "Description": "ISO country code used for customer location.",
+      "Type": "string",
+      "Source Name": "Reference Data Store",
+      "Unit": "N/A",
+      "Reference Flag": "Yes",
+      "Critical Data Element Flag": "No",
+      "Special Handling Category": "Reference Data"
+    },
+    {
+      "Name": "Product Code",
+      "Description": "Code representing the subscribed product or service.Code representing the subscribed product or service.",
       "Type": "string",
       "Source Name": "Product Catalogue",
       "Unit": "N/A",

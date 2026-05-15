@@ -75,10 +75,11 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
       {/* Header */}
       <div className="flex items-center justify-between pl-14 pr-5 pt-10 pb-3 bg-white shrink-0">
         <div className="flex items-center gap-2 text-gray-600">
+          <div style={{ width: '160px', minWidth: '160px' }} />
           <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
             <path strokeLinecap="round" strokeLinejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
           </svg>
-          {label && <span className="text-xs font-bold text-gray-600">/ {label}</span>}
+          <span className="text-xs font-bold text-gray-600">/ USER FEATURE DEMAND</span>
           <span className="text-xs font-bold text-gray-600">/ SCHEMA</span>
         </div>
         <button
@@ -95,7 +96,7 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
         <div className="flex-1 flex flex-col overflow-hidden">
 
           {/* Toolbar — always visible, outside scroll */}
-          <div className="shrink-0 flex items-center pl-14 pr-4 pt-0 pb-0 bg-white">
+          <div className="shrink-0 flex items-center pl-14 pr-16 pt-0 pb-0 bg-white">
             <div style={{ width: '160px', minWidth: '160px' }} />
             <div className="flex flex-1 items-center justify-between border-t border-l border-r border-gray-200 px-3 py-0">
               <button
@@ -126,14 +127,20 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
 
             {/* Table */}
             <div className="flex-1 overflow-auto pl-14">
-              <table className="w-full border-collapse">
+              <table className="w-full border-collapse" style={{ tableLayout: 'fixed' }}>
+                <colgroup>
+                  <col style={{ width: '160px' }} />
+                  {(detailOpen ? [] : dataColumnKeys).map((key, i) => (
+                    <col key={key} style={i === 0 ? { width: '22%' } : undefined} />
+                  ))}
+                </colgroup>
                 <thead className="sticky top-0 z-10 bg-gray-50">
                   <tr>
                     <th className="border-b border-gray-200 border-r border-gray-200 border-t-0 border-l-0 bg-white" style={{ width: '160px', minWidth: '160px', maxWidth: '160px' }} />
                     {(detailOpen ? [] : dataColumnKeys).map((key, i, arr) => (
                       <th
                         key={key}
-                        className={`border-t border-b border-gray-200 px-4 py-2.5 text-left text-xs font-medium text-gray-500 whitespace-nowrap bg-[#F9F9F9] ${
+                        className={`border-t border-b border-gray-200 px-4 py-2.5 text-left text-xs font-medium text-gray-500 whitespace-nowrap overflow-hidden text-ellipsis bg-[#F9F9F9] ${
                           i < arr.length - 1 ? 'border-r border-gray-100' : ''
                         }`}
                       >
@@ -176,7 +183,7 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                             <td
                               key={key}
                               title={text}
-                              className={`px-4 py-2.5 text-xs whitespace-nowrap border-b border-gray-100 ${
+                              className={`px-4 py-2.5 text-xs truncate border-b border-gray-100 ${
                                 i < dataColumnKeys.length - 1 ? 'border-r border-gray-100' : ''
                               } ${
                                 isActive
@@ -186,7 +193,7 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                                   : 'text-gray-700'
                               }`}
                             >
-                              {text.length > 22 ? `${text.slice(0, 22)}...` : text}
+                              {text}
                             </td>
                           );
                         })}
@@ -260,7 +267,7 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
         <div className="flex-1 flex flex-col overflow-hidden">
 
           {/* Toolbar — always visible, outside scroll */}
-          <div className="shrink-0 flex items-center pl-14 pr-4 pt-0 pb-0 bg-white">
+          <div className="shrink-0 flex items-center pl-14 pr-16 pt-0 pb-0 bg-white">
             <div style={{ width: '160px', minWidth: '160px' }} />
             <div className="flex flex-1 items-center justify-between border-t border-l border-r border-gray-200 px-3 py-0">
               <button
@@ -308,8 +315,9 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                               ? 'bg-blue-600 text-white'
                               : 'text-gray-300 pointer-events-none cursor-not-allowed'
                           } border-r border-gray-100 last:border-r-0 bg-[#EAEEFF]`}
+                          title={String(value ?? '-')}
                         >
-                          {value ?? '-'}
+                          {(() => { const v = String(value ?? '-'); return v.length > 20 ? `${v.slice(0, 20)}...` : v; })()}
                         </th>
                       );
                     })}
@@ -318,7 +326,7 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                 <tbody>
                   {transposedData.map((row, rowIndex) => (
                     <tr key={row.field || rowIndex}>
-                      <td style={{ textAlign: 'right', width: '160px', minWidth: '160px', maxWidth: '160px' }} className="border-b border-gray-100 border-r border-gray-200 border-l border-l-gray-200 px-4 py-2.5 text-xs font-normal whitespace-nowrap text-gray-700 bg-white">
+                      <td style={{ textAlign: 'right', width: '160px', minWidth: '160px', maxWidth: '160px' }} className="border-b border-gray-100 border-r border-gray-200 border-l border-l-gray-200 px-4 py-2.5 text-xs font-normal truncate text-gray-700 bg-white" title={formatFieldName(row.field)}>
                         {formatFieldName(row.field)}
                       </td>
                       {!detailOpen && row.values.map((value, valueIndex) => {
@@ -331,7 +339,7 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                             key={`${row.field}-${valueIndex}`}
                             onClick={() => setActiveColIndex((prev) => prev === valueIndex ? null : valueIndex)}
                             title={text}
-                            className={`border-b border-gray-100 border-r border-gray-100 last:border-r-0 px-4 py-2.5 text-xs whitespace-nowrap ${
+                            className={`border-b border-gray-100 border-r border-gray-100 last:border-r-0 px-4 py-2.5 text-xs truncate ${
                               !hasSelection
                                 ? 'text-gray-700 hover:bg-gray-50 cursor-pointer'
                                 : isActiveCol
@@ -339,7 +347,7 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                                 : 'text-gray-300 pointer-events-none cursor-not-allowed'
                             }`}
                           >
-                            {text.length > 22 ? `${text.slice(0, 22)}...` : text}
+                            {text}
                           </td>
                         );
                       })}

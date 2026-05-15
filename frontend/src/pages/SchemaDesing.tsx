@@ -95,9 +95,9 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
         <div className="flex-1 flex flex-col overflow-hidden">
 
           {/* Toolbar — always visible, outside scroll */}
-          <div className="shrink-0 flex items-center pl-14 pr-4 py-2 bg-white">
+          <div className="shrink-0 flex items-center pl-14 pr-4 pt-0 pb-0 bg-white">
             <div style={{ width: '160px', minWidth: '160px' }} />
-            <div className="flex flex-1 items-center justify-between">
+            <div className="flex flex-1 items-center justify-between border-t border-l border-r border-gray-200 px-3 py-0">
               <button
                 onClick={onClose}
                 className="flex items-center gap-1.5 py-1 text-xs text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded transition"
@@ -260,9 +260,9 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
         <div className="flex-1 flex flex-col overflow-hidden">
 
           {/* Toolbar — always visible, outside scroll */}
-          <div className="shrink-0 flex items-center pl-14 pr-4 py-2 bg-white">
+          <div className="shrink-0 flex items-center pl-14 pr-4 pt-0 pb-0 bg-white">
             <div style={{ width: '160px', minWidth: '160px' }} />
-            <div className="flex flex-1 items-center justify-between">
+            <div className="flex flex-1 items-center justify-between border-t border-l border-r border-gray-200 px-3 py-0">
               <button
                 onClick={onClose}
                 className="flex items-center gap-1.5 py-1 text-xs text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded transition"
@@ -290,7 +290,7 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
           <div className="flex-1 flex overflow-hidden">
 
             <div className={`overflow-auto shrink-0 pl-14 ${detailOpen ? 'w-48 border-r border-gray-200' : 'flex-1'}`}>
-              <table className="min-w-full border-collapse">
+              <table className="min-w-max border-collapse">
                 <thead className="sticky top-0 z-10 bg-gray-50">
                   <tr>
                     <th className="border-b border-gray-200 border-r border-gray-200 border-t-0 border-l-0 bg-white p-0" style={{ width: '160px', minWidth: '160px', maxWidth: '160px' }} />

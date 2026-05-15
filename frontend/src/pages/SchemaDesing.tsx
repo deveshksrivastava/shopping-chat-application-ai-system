@@ -25,7 +25,7 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
     field.replace(/\b\w/g, (c) => c.toUpperCase());
 
   const formatCellValue = (key: string, value: string) => {
-    if ((key === 'description' || key === 'type') && value !== '-')
+    if ((key === 'description' || key === 'type') && value !== '—')
       return value.charAt(0).toUpperCase() + value.slice(1);
     return value;
   };
@@ -34,7 +34,7 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
     if (!Array.isArray(datasetSchema) || datasetSchema.length === 0) return;
     const transposed = Object.keys(datasetSchema[0]).map((key) => ({
       field: key,
-      values: datasetSchema.map((row) => row?.[key] ?? '-'),
+      values: datasetSchema.map((row) => row?.[key] ?? '—'),
     }));
     setTransposedData(transposed);
   }, [datasetSchema]);
@@ -154,7 +154,7 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                     >
                       {Object.entries(row).map(([key, value]: [string, any], colIndex) => {
                         if (detailOpen && colIndex !== 0) return null;
-                        const rawText = value != null ? String(value) : '-';
+                        const rawText = value != null ? String(value) : '—';
                         const text = formatCellValue(key, rawText);
                         const colCount = Object.keys(row).length;
                         const isLastCol = detailOpen ? colIndex === 0 : colIndex === colCount - 1;
@@ -209,7 +209,7 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                 <div className="flex-1 overflow-auto px-6 py-5">
                   <div className="grid grid-cols-2 gap-x-10 gap-y-5">
                     {Object.entries(row).map(([key, value]) => {
-                      const rawText = value != null ? String(value) : '-';
+                      const rawText = value != null ? String(value) : '—';
                       const text = formatCellValue(key, rawText);
                       return (
                         <div key={key} className="flex flex-col gap-1">
@@ -300,7 +300,7 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                             : 'bg-gray-100 text-gray-400 pointer-events-none cursor-not-allowed'
                         }`}
                       >
-                        {value ?? '-'}
+                        {value ?? '—'}
                       </th>
                     );
                   })}
@@ -317,7 +317,7 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                       {!detailOpen && row.values.map((value, valueIndex) => {
                         const isActiveCol = activeColIndex === valueIndex;
                         const hasSelection = activeColIndex !== null;
-                        const rawText = value != null && value !== '' ? String(value) : '-';
+                        const rawText = value != null && value !== '' ? String(value) : '—';
                         const text = formatCellValue(row.field, rawText);
                         let cellClass = '';
                         if (!hasSelection) {
@@ -365,7 +365,7 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                 <div className="flex-1 overflow-auto px-6 py-5">
                   <div className="grid grid-cols-2 gap-x-10 gap-y-5">
                     {transposedData.map((row) => {
-                      const rawText = row.values[activeColIndex] != null ? String(row.values[activeColIndex]) : '-';
+                      const rawText = row.values[activeColIndex] != null ? String(row.values[activeColIndex]) : '—';
                       const text = formatCellValue(row.field, rawText);
                       return (
                         <div key={row.field} className="flex flex-col gap-1">

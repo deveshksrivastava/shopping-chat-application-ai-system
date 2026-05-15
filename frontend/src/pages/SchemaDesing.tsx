@@ -24,6 +24,12 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
   const formatFieldName = (field: string) =>
     field.replace(/\b\w/g, (c) => c.toUpperCase());
 
+  const formatCellValue = (key: string, value: string) => {
+    if ((key === 'description' || key === 'type') && value !== '-')
+      return value.charAt(0).toUpperCase() + value.slice(1);
+    return value;
+  };
+
   useEffect(() => {
     if (!Array.isArray(datasetSchema) || datasetSchema.length === 0) return;
     const transposed = Object.keys(datasetSchema[0]).map((key) => ({
@@ -119,14 +125,18 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
             <table className="min-w-full border-collapse">
               <thead className="sticky top-0 bg-gray-100 z-10">
                 <tr>
-                  {Object.keys(datasetSchema[0]).map((key, colIndex) => {
+                  {Object.keys(datasetSchema[0]).map((key, colIndex, arr) => {
                     if (detailOpen && colIndex !== 0) return null;
+                    const isLastVisible = detailOpen ? colIndex === 0 : colIndex === arr.length - 1;
                     return (
                       <th
                         key={key}
-                        className={`border border-gray-300 px-4 py-2 text-left text-xs font-medium whitespace-nowrap ${colIndex === 0 ? 'bg-white' : ''}`}
+                        className={`relative border-b border-gray-200 px-4 py-2 text-left text-xs font-medium whitespace-nowrap ${colIndex === 0 ? 'bg-white' : ''}`}
                       >
                         {key}
+                        {!isLastVisible && (
+                          <span className="absolute right-0 top-1/2 -translate-y-1/2 h-4 w-px bg-gray-300" />
+                        )}
                       </th>
                     );
                   })}
@@ -142,10 +152,11 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                       onClick={() => setActiveRowKey((prev) => prev === String(rowIndex) ? null : String(rowIndex))}
                       className={`${isActive ? 'cursor-pointer' : hasSelection ? 'cursor-not-allowed pointer-events-none' : 'cursor-pointer hover:bg-gray-50'}`}
                     >
-                      {Object.values(row).map((value: any, colIndex) => {
+                      {Object.entries(row).map(([key, value]: [string, any], colIndex) => {
                         if (detailOpen && colIndex !== 0) return null;
-                        const text = value != null ? String(value) : '-';
-                        const colCount = Object.values(row).length;
+                        const rawText = value != null ? String(value) : '-';
+                        const text = formatCellValue(key, rawText);
+                        const colCount = Object.keys(row).length;
                         const isLastCol = detailOpen ? colIndex === 0 : colIndex === colCount - 1;
                         let cellClass = '';
                         if (!hasSelection) {
@@ -198,7 +209,8 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                 <div className="flex-1 overflow-auto px-6 py-5">
                   <div className="grid grid-cols-2 gap-x-10 gap-y-5">
                     {Object.entries(row).map(([key, value]) => {
-                      const text = value != null ? String(value) : '-';
+                      const rawText = value != null ? String(value) : '-';
+                      const text = formatCellValue(key, rawText);
                       return (
                         <div key={key} className="flex flex-col gap-1">
                           <span className="text-xs font-medium text-gray-400 uppercase tracking-wide">{key}</span>
@@ -305,7 +317,8 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                       {!detailOpen && row.values.map((value, valueIndex) => {
                         const isActiveCol = activeColIndex === valueIndex;
                         const hasSelection = activeColIndex !== null;
-                        const text = value != null && value !== '' ? String(value) : '-';
+                        const rawText = value != null && value !== '' ? String(value) : '-';
+                        const text = formatCellValue(row.field, rawText);
                         let cellClass = '';
                         if (!hasSelection) {
                           cellClass = 'text-gray-800 hover:bg-gray-50 cursor-pointer';
@@ -352,7 +365,8 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                 <div className="flex-1 overflow-auto px-6 py-5">
                   <div className="grid grid-cols-2 gap-x-10 gap-y-5">
                     {transposedData.map((row) => {
-                      const text = row.values[activeColIndex] != null ? String(row.values[activeColIndex]) : '-';
+                      const rawText = row.values[activeColIndex] != null ? String(row.values[activeColIndex]) : '-';
+                      const text = formatCellValue(row.field, rawText);
                       return (
                         <div key={row.field} className="flex flex-col gap-1">
                           <span className="text-xs font-medium text-gray-400 uppercase tracking-wide">{formatFieldName(row.field)}</span>

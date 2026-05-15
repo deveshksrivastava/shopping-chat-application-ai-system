@@ -6,7 +6,7 @@
       "description": "Unique identifier assigned to each customer.",
       "type": "string",
       "Source Name": "CRM System",
-      "Unit": "N/A",
+      "Unit": "",
       "Reference Flag": "Yes",
       "Critical Data Element Flag": "Yes",
       "Special Handling Category": "Confidential"
@@ -14,7 +14,7 @@
     {
       "name": "Account Balance",
       "description": "Current available balance in the customer account.",
-      "type": "decimal",
+      "type": "",
       "Source Name": "Core Banking System",
       "Unit": "GBP",
       "Reference Flag": "No",

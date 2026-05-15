@@ -2,9 +2,9 @@
   "status": true,
   "result": [
     {
-      "name": "Customer ID888",
-      "description": "Unique identifier assigned to each customer.",
-      "type": "string",
+      "Name": "Customer ID888",
+      "Description": "Unique identifier assigned to each customer.",
+      "Type": "string",
       "Source Name": "CRM System",
       "Unit": "",
       "Reference Flag": "Yes",
@@ -12,9 +12,9 @@
       "Special Handling Category": "Confidential"
     },
     {
-      "name": "Account Balance",
-      "description": "Current available balance in the customer account.",
-      "type": "",
+      "Name": "Account Balance",
+      "Description": "Current available balance in the customer account.",
+      "Type": "",
       "Source Name": "Core Banking System",
       "Unit": "GBP",
       "Reference Flag": "No",
@@ -22,9 +22,9 @@
       "Special Handling Category": "Financial"
     },
     {
-      "name": "Email Address",
-      "description": "Primary email address of the customer.",
-      "type": "string",
+      "Name": "Email Address",
+      "Description": "Primary email address of the customer.",
+      "Type": "string",
       "Source Name": "Customer Portal",
       "Unit": "N/A",
       "Reference Flag": "No",
@@ -32,9 +32,9 @@
       "Special Handling Category": "PII"
     },
     {
-      "name": "Meter Reading",
-      "description": "Latest recorded meter reading value.",
-      "type": "number",
+      "Name": "Meter Reading",
+      "Description": "Latest recorded meter reading value.",
+      "Type": "number",
       "Source Name": "Meter Data Platform",
       "Unit": "kWh",
       "Reference Flag": "No",
@@ -42,9 +42,9 @@
       "Special Handling Category": "Operational"
     },
     {
-      "name": "Transaction Date",
-      "description": "Date and time when the transaction was completed.",
-      "type": "datetime",
+      "Name": "Transaction Date",
+      "Description": "Date and time when the transaction was completed.",
+      "Type": "datetime",
       "Source Name": "Payment Gateway",
       "Unit": "UTC",
       "Reference Flag": "No",
@@ -52,9 +52,9 @@
       "Special Handling Category": "Financial"
     },
     {
-      "name": "Country Code",
-      "description": "ISO country code used for customer location.",
-      "type": "string",
+      "Name": "Country Code",
+      "Description": "ISO country code used for customer location.",
+      "Type": "string",
       "Source Name": "Reference Data Store",
       "Unit": "N/A",
       "Reference Flag": "Yes",
@@ -62,9 +62,9 @@
       "Special Handling Category": "Reference Data"
     },
     {
-      "name": "Product Code",
-      "description": "Code representing the subscribed product or service.",
-      "type": "string",
+      "Name": "Product Code",
+      "Description": "Code representing the subscribed product or service.",
+      "Type": "string",
       "Source Name": "Product Catalogue",
       "Unit": "N/A",
       "Reference Flag": "Yes",
@@ -72,9 +72,9 @@
       "Special Handling Category": "Reference Data"
     },
     {
-      "name": "National Insurance Number",
-      "description": "Government-issued identifier used for UK employment and tax records.",
-      "type": "string",
+      "Name": "National Insurance Number",
+      "Description": "Government-issued identifier used for UK employment and tax records.",
+      "Type": "string",
       "Source Name": "HR System",
       "Unit": "N/A",
       "Reference Flag": "No",
@@ -82,9 +82,9 @@
       "Special Handling Category": "Sensitive PII"
     },
     {
-      "name": "Service Start Date",
-      "description": "Date when the customer service became active.",
-      "type": "date",
+      "Name": "Service Start Date",
+      "Description": "Date when the customer service became active.",
+      "Type": "date",
       "Source Name": "Billing System",
       "Unit": "N/A",
       "Reference Flag": "No",
@@ -92,9 +92,9 @@
       "Special Handling Category": "Operational"
     },
     {
-      "name": "Load Forecast",
-      "description": "Predicted energy load for a specific time period.",
-      "type": "decimal",
+      "Name": "Load Forecast",
+      "Description": "Predicted energy load for a specific time period.",
+      "Type": "decimal",
       "Source Name": "Forecasting Engine",
       "Unit": "MW",
       "Reference Flag": "No",

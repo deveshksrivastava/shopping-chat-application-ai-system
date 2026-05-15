@@ -73,12 +73,13 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
       style={{ top: '0px', background: 'white' }}
     >
       {/* Header */}
-      <div className="flex items-center justify-between px-5 py-3 border-b border-gray-200 bg-white shrink-0">
-        <div className="flex items-center gap-2 text-gray-400">
-          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8">
+      <div className="flex items-center justify-between pl-14 pr-5 pt-10 pb-3 bg-white shrink-0">
+        <div className="flex items-center gap-2 text-gray-600">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
             <path strokeLinecap="round" strokeLinejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
           </svg>
-          <span className="text-xs text-gray-400">/ SCHEMA</span>
+          {label && <span className="text-xs font-bold text-gray-600">/ {label}</span>}
+          <span className="text-xs font-bold text-gray-600">/ SCHEMA</span>
         </div>
         <button
           onClick={onClose}
@@ -93,44 +94,46 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
       {!isTransposed && datasetSchema.length > 0 && (
         <div className="flex-1 flex flex-col overflow-hidden">
 
-          {/* Toolbar */}
-          <div className="shrink-0 flex items-center justify-between pl-60 pr-16 py-2 border-b border-gray-100 bg-white">
-            <button
-              onClick={onClose}
-              className="flex items-center gap-1.5 px-2 py-1 text-xs text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded transition"
-            >
-              <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-              </svg>
-              Home
-            </button>
-            {!detailOpen && (
+          {/* Toolbar — always visible, outside scroll */}
+          <div className="shrink-0 flex items-center pl-14 pr-4 py-2 bg-white">
+            <div style={{ width: '160px', minWidth: '160px' }} />
+            <div className="flex flex-1 items-center justify-between">
               <button
-                onClick={() => setIsTransposed(true)}
-                className="flex items-center gap-1.5 px-2 py-1 text-xs text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded transition"
+                onClick={onClose}
+                className="flex items-center gap-1.5 py-1 text-xs text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded transition"
               >
-                <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4" />
+                <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
                 </svg>
-                Transpose View
+                Home
               </button>
-            )}
+              {!detailOpen && (
+                <button
+                  onClick={() => setIsTransposed(true)}
+                  className="flex items-center gap-1.5 px-2 py-1 text-xs text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded transition"
+                >
+                  <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4" />
+                  </svg>
+                  Transpose View
+                </button>
+              )}
+            </div>
           </div>
 
           {/* Table + side panels */}
           <div className="flex-1 flex overflow-hidden">
 
             {/* Table */}
-            <div className="flex-1 overflow-auto pl-20">
+            <div className="flex-1 overflow-auto pl-14">
               <table className="w-full border-collapse">
                 <thead className="sticky top-0 z-10 bg-gray-50">
                   <tr>
-                    {/* Empty corner above row-label column */}
-                    <th className="w-40 border-b border-gray-200 border-r border-gray-200" />
+                    <th className="border-b border-gray-200 border-r border-gray-200 border-t-0 border-l-0 bg-white" style={{ width: '160px', minWidth: '160px', maxWidth: '160px' }} />
                     {(detailOpen ? [] : dataColumnKeys).map((key, i, arr) => (
                       <th
                         key={key}
-                        className={`border-b border-gray-200 px-4 py-2.5 text-left text-xs font-medium text-gray-500 whitespace-nowrap ${
+                        className={`border-t border-b border-gray-200 px-4 py-2.5 text-left text-xs font-medium text-gray-500 whitespace-nowrap bg-[#F9F9F9] ${
                           i < arr.length - 1 ? 'border-r border-gray-100' : ''
                         }`}
                       >
@@ -153,12 +156,13 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                         {/* Row label */}
                         <th
                           scope="row"
-                          className={`w-40 text-right px-4 py-2.5 text-xs font-semibold whitespace-nowrap border-b border-gray-100 border-r border-gray-200 ${
+                          style={{ width: '160px', minWidth: '160px', maxWidth: '160px', textAlign: 'right' }}
+                          className={`px-4 py-2.5 text-xs font-normal whitespace-nowrap border-b border-gray-100 border-r border-gray-200 border-l border-l-gray-200 ${
                             isActive
                               ? 'bg-blue-600 text-white'
                               : hasSelection
-                              ? 'text-gray-300 bg-white'
-                              : 'text-gray-700 bg-white'
+                              ? 'text-gray-300 bg-[#EAEEFF]'
+                              : 'text-gray-700 bg-[#EAEEFF]'
                           }`}
                           title={nameVal}
                         >
@@ -255,38 +259,41 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
       {isTransposed && (
         <div className="flex-1 flex flex-col overflow-hidden">
 
-          {/* Toolbar */}
-          <div className="shrink-0 flex items-center justify-between pl-60 pr-16 py-2 border-b border-gray-100 bg-white">
-            <button
-              onClick={onClose}
-              className="flex items-center gap-1.5 px-2 py-1 text-xs text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded transition"
-            >
-              <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-              </svg>
-              Home
-            </button>
-            {!detailOpen && (
+          {/* Toolbar — always visible, outside scroll */}
+          <div className="shrink-0 flex items-center pl-14 pr-4 py-2 bg-white">
+            <div style={{ width: '160px', minWidth: '160px' }} />
+            <div className="flex flex-1 items-center justify-between">
               <button
-                onClick={() => setIsTransposed(false)}
-                className="flex items-center gap-1.5 px-2 py-1 text-xs text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded transition"
+                onClick={onClose}
+                className="flex items-center gap-1.5 py-1 text-xs text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded transition"
               >
-                <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4" />
+                <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
                 </svg>
-                Normal View
+                Home
               </button>
-            )}
+              {!detailOpen && (
+                <button
+                  onClick={() => setIsTransposed(false)}
+                  className="flex items-center gap-1.5 px-2 py-1 text-xs text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded transition"
+                >
+                  <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4" />
+                  </svg>
+                  Normal View
+                </button>
+              )}
+            </div>
           </div>
 
           {/* Table + panels */}
           <div className="flex-1 flex overflow-hidden">
 
-            <div className={`overflow-auto shrink-0 pl-20 ${detailOpen ? 'w-48 border-r border-gray-200' : 'flex-1'}`}>
+            <div className={`overflow-auto shrink-0 pl-14 ${detailOpen ? 'w-48 border-r border-gray-200' : 'flex-1'}`}>
               <table className="min-w-full border-collapse">
-                <thead className="sticky top-0 bg-gray-50 z-10">
+                <thead className="sticky top-0 z-10 bg-gray-50">
                   <tr>
-                    <th className="bg-white border-b border-gray-200 border-r border-gray-200 p-0 w-36" />
+                    <th className="border-b border-gray-200 border-r border-gray-200 border-t-0 border-l-0 bg-white p-0" style={{ width: '160px', minWidth: '160px', maxWidth: '160px' }} />
                     {!detailOpen && transposedData[0]?.values.map((value, index) => {
                       const isActiveCol = activeColIndex === index;
                       const hasSelection = activeColIndex !== null;
@@ -294,15 +301,15 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                         <th
                           key={`header-${index}`}
                           onClick={() => setActiveColIndex((prev) => prev === index ? null : index)}
-                          className={`border-b border-gray-200 px-4 py-2.5 text-xs font-medium whitespace-nowrap cursor-pointer ${
+                          className={`border-t border-b border-gray-200 px-4 py-2.5 text-xs font-medium whitespace-nowrap cursor-pointer text-left ${
                             !hasSelection
-                              ? 'text-gray-500 hover:bg-gray-100'
+                              ? 'text-gray-500 hover:bg-[#D8DAFF]'
                               : isActiveCol
                               ? 'bg-blue-600 text-white'
                               : 'text-gray-300 pointer-events-none cursor-not-allowed'
-                          } border-r border-gray-100 last:border-r-0`}
+                          } border-r border-gray-100 last:border-r-0 bg-[#EAEEFF]`}
                         >
-                          {value ?? '—'}
+                          {value ?? '-'}
                         </th>
                       );
                     })}
@@ -311,7 +318,7 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                 <tbody>
                   {transposedData.map((row, rowIndex) => (
                     <tr key={row.field || rowIndex}>
-                      <td className="border-b border-gray-100 border-r border-gray-200 px-4 py-2.5 text-xs font-semibold whitespace-nowrap text-gray-700 text-right w-36 bg-white">
+                      <td style={{ textAlign: 'right', width: '160px', minWidth: '160px', maxWidth: '160px' }} className="border-b border-gray-100 border-r border-gray-200 border-l border-l-gray-200 px-4 py-2.5 text-xs font-normal whitespace-nowrap text-gray-700 bg-white">
                         {formatFieldName(row.field)}
                       </td>
                       {!detailOpen && row.values.map((value, valueIndex) => {

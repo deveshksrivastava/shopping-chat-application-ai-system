@@ -148,7 +148,7 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                                       fill="black"
                                   />
                               </svg>
-                              Transpose View
+                              Transpose View test
                           </button>
 
                           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
@@ -166,100 +166,74 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
 
                   {/* Table */}
                   <div className="flex-1 min-h-0 overflow-auto pl-6">
-                      <table className="w-full border-collapse" style={{ tableLayout: 'fixed' }}>
-                          <colgroup>
-                            <col style={{ width: '160px' }} />
+                      <div className="w-full">
+                          {/* Header row */}
+                          <div
+                              className="sticky top-0 z-10 flex bg-gray-50"
+                              style={{ boxShadow: 'inset 0 -1px 0 #d1d5db' }}
+                          >
+                              <div
+                                  className="h-12 border-r border-r-gray-300 bg-white shrink-0"
+                                  style={{ width: '160px', minWidth: '160px', maxWidth: '160px' }}
+                              />
+                              {dataColumnKeys.map((key, i, arr) => (
+                                  <div
+                                      key={key}
+                                      className={`border-t border-gray-300 px-4 py-2.5 text-left font-normal whitespace-nowrap leading-tight overflow-hidden text-ellipsis bg-[#F9F9F9] flex-1 min-w-0 ${
+                                          i < arr.length - 1 ? 'border-r border-gray-300' : ''
+                                      }`}
+                                  >
+                                      {key}
+                                  </div>
+                              ))}
+                          </div>
 
-                            {dataColumnKeys.map((key, i) => (
-                                <col
-                                    key={key}
-                                    style={i === 0 ? { width: '22%' } : undefined}
-                                />
-                            ))}
-                        </colgroup>
+                          {/* Body rows */}
+                          {datasetSchema.map((row, rowIndex) => {
+                              const nameVal =
+                                  row[rowLabelKey] != null
+                                      ? String(row[rowLabelKey])
+                                      : '-';
 
-                        <thead className="sticky top-0 z-10 bg-gray-50">
-                            <tr>
-                                <th
-                                    className="border-b h-12 border-b-gray-300 border-r border-r-gray-300 border-t-0 border-l-0 bg-white"
-                                    style={{
-                                        width: '160px',
-                                        minWidth: '160px',
-                                        maxWidth: '160px'
-                                    }}
-                                />
+                              return (
+                                  <div key={rowIndex} className="flex">
+                                      {/* Row label */}
+                                      <div
+                                          className="px-4 py-2.5 text-xs font-normal whitespace-nowrap border-b border-b-gray-300 border-r border-r-gray-300 border-l border-l-gray-300 bg-[#EAEEFF] shrink-0 text-right"
+                                          style={{ width: '160px', minWidth: '160px', maxWidth: '160px' }}
+                                          title={nameVal}
+                                      >
+                                          {nameVal.length > 18
+                                              ? `${nameVal.slice(0, 18)}...`
+                                              : nameVal}
+                                      </div>
 
-                                {dataColumnKeys.map((key, i, arr) => (
-                                    <th
-                                        key={key}
-                                        className={`border-t border-b border-gray-300 px-4 py-2.5 text-left text-medium font-normal whitespace-nowrap leading-tight overflow-hidden text-ellipsis bg-[#F9F9F9] ${
-                                            i < arr.length - 1
-                                                ? 'border-r border-gray-300'
-                                                : ''
-                                        }`}
-                                    >
-                                        {key}
-                                    </th>
-                                ))}
-                            </tr>
-                        </thead>
-
-                         <tbody>
-                              {datasetSchema.map((row, rowIndex) => {
-                                  const nameVal =
-                                      row[rowLabelKey] != null
-                                          ? String(row[rowLabelKey])
-                                          : "-";
-
-                                  return (
-                                      <tr key={rowIndex}>
-                                          
-                                          {/* Row label */}
-                                          <th
-                                              scope="row"
-                                              style={{
-                                                  width: '160px',
-                                                  minWidth: '160px',
-                                                  maxWidth: '160px',
-                                                  textAlign: 'right'
-                                              }}
-                                              className="px-4 py-2.5 text-xs font-normal whitespace-nowrap border-b border-b-gray-300 border-r border-r-gray-300 border-l border-l-gray-300 bg-[#EAEEFF]"
-                                              title={nameVal}
-                                          >
-                                              {nameVal.length > 18
-                                                  ? `${nameVal.slice(0, 18)}...`
-                                                  : nameVal}
-                                          </th>
-
-                                          {/* Data cells */}
-                                          {!detailOpen &&
-                                              dataColumnKeys.map((key, i) => {
-                                                  const rawText =
-                                                      row[key] != null
-                                                          ? String(row[key])
-                                                          : "-";
-
-                                                  const text = formatCellValue(key, rawText);
-
-                                                  return (
-                                                      <td
-                                                          key={key}
-                                                          title={text}
-                                                          className={`px-4 py-2.5 text-xs truncate border-b border-gray-300 ${
-                                                              i < dataColumnKeys.length - 1
-                                                                  ? 'border-r border-gray-300'
-                                                                  : ''
-                                                          }`}
-                                                      >
-                                                          {text}
-                                                      </td>
-                                                  );
-                                              })}
-                                      </tr>
-                                  );
-                              })}
-                          </tbody>
-                        </table>
+                                      {/* Data cells */}
+                                      {!detailOpen &&
+                                          dataColumnKeys.map((key, i) => {
+                                              const rawText =
+                                                  row[key] != null
+                                                      ? String(row[key])
+                                                      : '-';
+                                              const text = formatCellValue(key, rawText);
+                                              return (
+                                                  <div
+                                                      key={key}
+                                                      title={text}
+                                                      className={`px-4 py-2.5 text-xs truncate border-b border-gray-300 flex-1 min-w-0 ${
+                                                          i < dataColumnKeys.length - 1
+                                                              ? 'border-r border-gray-300'
+                                                              : ''
+                                                      }`}
+                                                  >
+                                                      {text}
+                                                  </div>
+                                              );
+                                          })}
+                                  </div>
+                              );
+                          })}
+                      </div>
                   </div>
 
                   {/* Detail panel */}
@@ -379,83 +353,60 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
           <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
             <div className="pl-6 pr-16">
               <div className="overflow-x-auto">
-                <table className="min-w-max border-collapse">
-                    <thead className="sticky top-0 z-10 bg-gray-50">
-                        <tr>
-                            <th
-                                className="border-b border-r border-gray-300 border-t-0 border-l-0 bg-white p-0"
-                                style={{
-                                    width: '160px',
-                                    minWidth: '160px',
-                                    maxWidth: '160px'
-                                }}
-                            />
+                <div className="inline-flex flex-col min-w-max">
+                    {/* Header row */}
+                    <div
+                        className="sticky top-0 z-10 flex bg-gray-50"
+                        style={{ boxShadow: 'inset 0 -1px 0 #d1d5db' }}
+                    >
+                        <div
+                            className="border-r border-gray-300 bg-white p-0 shrink-0"
+                            style={{ width: '160px', minWidth: '160px', maxWidth: '160px' }}
+                        />
+                        {transposedData[0]?.values.map((value, index) => (
+                            <div
+                                key={`header-${index}`}
+                                className="border-t border-gray-300 px-4 py-2.5 text-left font-normal whitespace-nowrap leading-tight overflow-hidden text-ellipsis bg-[#EAEEFF]"
+                                style={{ width: '160px', minWidth: '160px', maxWidth: '160px' }}
+                                title={String(value ?? '-')}
+                            >
+                                {(() => {
+                                    const v = String(value ?? '-');
+                                    return v.length > 20 ? `${v.slice(0, 20)}...` : v;
+                                })()}
+                            </div>
+                        ))}
+                    </div>
 
-                            {transposedData[0]?.values.map((value, index) => (
-                                <th
-                                    key={`header-${index}`}
-                                    className="border-t border-b border-gray-300 px-4 py-2.5 text-left text-medium font-normal whitespace-nowrap leading-tight overflow-hidden text-ellipsis bg-[#EAEEFF]"
-                                    title={String(value ?? '-')}
+                    {/* Body rows */}
+                    {transposedData.map((row, rowIndex) =>
+                        rowIndex === 0 ? null : (
+                            <div key={row.field || rowIndex} className="flex">
+                                <div
+                                    className="border-b border-b-gray-200 border-r border-r-gray-200 border-l border-l-gray-200 px-4 py-2.5 text-xs font-normal truncate bg-white shrink-0 text-right"
+                                    style={{ width: '160px', minWidth: '160px', maxWidth: '160px' }}
+                                    title={formatFieldName(row.field)}
                                 >
-                                    {(() => {
-                                        const v = String(value ?? '-');
-                                        return v.length > 20
-                                            ? `${v.slice(0, 20)}...`
-                                            : v;
-                                    })()}
-                                </th>
-                            ))}
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        {transposedData.map((row, rowIndex) =>
-                            rowIndex === 0 ? null : (
-                                <tr key={row.field || rowIndex}>
-                                    <td
-                                        style={{
-                                            textAlign: 'right',
-                                            width: '160px',
-                                            minWidth: '160px',
-                                            maxWidth: '160px'
-                                        }}
-                                        className="border-b border-b-gray-200 border-r border-r-gray-200 border-l border-l-gray-200 px-4 py-2.5 text-xs font-normal truncate bg-white"
-                                        title={formatFieldName(row.field)}
-                                    >
-                                        {formatFieldName(row.field)}
-                                    </td>
-
-                                    {row.values.map((value, valueIndex) => {
-                                        const rawText =
-                                            value != null
-                                                ? String(value)
-                                                : "-";
-
-                                        const text =
-                                            formatCellValue(row.field, rawText);
-
-                                        return (
-                                            <td
-                                                key={`${row.field}-${valueIndex}`}
-                                                title={text}
-                                                style={{
-                                                    width: '160px',
-                                                    minWidth: '160px',
-                                                    maxWidth: '160px'
-                                                }}
-                                                className="border-b border-r border-gray-300 last:border-r-0 px-4 py-2.5 text-xs whitespace-nowrap overflow-hidden"
-                                            >
-                                                {text.length > 20
-                                                    ? `${text.slice(0, 20)}...`
-                                                    : text}
-                                            </td>
-                                        );
-                                    })}
-                                </tr>
-                            )
-                        )}
-                    </tbody>
-                </table>
+                                    {formatFieldName(row.field)}
+                                </div>
+                                {row.values.map((value, valueIndex) => {
+                                    const rawText = value != null ? String(value) : '-';
+                                    const text = formatCellValue(row.field, rawText);
+                                    return (
+                                        <div
+                                            key={`${row.field}-${valueIndex}`}
+                                            title={text}
+                                            className="border-b border-r border-gray-300 last:border-r-0 px-4 py-2.5 text-xs whitespace-nowrap overflow-hidden shrink-0"
+                                            style={{ width: '160px', minWidth: '160px', maxWidth: '160px' }}
+                                        >
+                                            {text.length > 20 ? `${text.slice(0, 20)}...` : text}
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        )
+                    )}
+                </div>
               </div>
             </div>
 

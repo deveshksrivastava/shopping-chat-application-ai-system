@@ -161,160 +161,147 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                   </div>
               </div>
 
-              {/* Table + side panels */}
-              <div className="flex-1 min-h-0 flex overflow-hidden">
+              {/* Table + detail panel */}
+              <div className="flex-1 min-h-0 overflow-auto pl-6">
+                  <div className="flex">
 
-                  {/* Table */}
-                  <div className="flex-1 min-h-0 overflow-auto pl-6">
-                      <div className="w-full">
-                          {/* Header row */}
+                      {/* LEFT: first column — always visible */}
+                      <div className="shrink-0" style={{ width: '160px', minWidth: '160px', maxWidth: '160px' }}>
                           <div
-                              className="sticky top-0 z-10 flex bg-gray-50"
+                              className="sticky top-0 z-10 h-12 bg-white border-r border-r-gray-300"
                               style={{ boxShadow: 'inset 0 -1px 0 #d1d5db' }}
-                          >
-                              <div
-                                  className="h-12 border-r border-r-gray-300 bg-white shrink-0"
-                                  style={{ width: '160px', minWidth: '160px', maxWidth: '160px' }}
-                              />
-                              {dataColumnKeys.map((key, i, arr) => (
-                                  <div
-                                      key={key}
-                                      className={`border-t border-gray-300 px-4 py-2.5 text-left font-normal whitespace-nowrap leading-tight overflow-hidden text-ellipsis bg-[#F9F9F9] flex-1 min-w-0 ${
-                                          i < arr.length - 1 ? 'border-r border-gray-300' : ''
-                                      }`}
-                                  >
-                                      {key}
-                                  </div>
-                              ))}
-                          </div>
-
-                          {/* Body rows */}
+                          />
                           {datasetSchema.map((row, rowIndex) => {
-                              const nameVal =
-                                  row[rowLabelKey] != null
-                                      ? String(row[rowLabelKey])
-                                      : '-';
-
+                              const nameVal = row[rowLabelKey] != null ? String(row[rowLabelKey]) : '-';
+                              const isSelected = activeRowKey === String(rowIndex);
+                              const hasSelection = activeRowKey !== null;
                               return (
-                                  <div key={rowIndex} className="flex">
-                                      {/* Row label */}
-                                      <div
-                                          className="px-4 py-2.5 text-xs font-normal whitespace-nowrap border-b border-b-gray-300 border-r border-r-gray-300 border-l border-l-gray-300 bg-[#EAEEFF] shrink-0 text-right"
-                                          style={{ width: '160px', minWidth: '160px', maxWidth: '160px' }}
-                                          title={nameVal}
-                                      >
-                                          {nameVal.length > 18
-                                              ? `${nameVal.slice(0, 18)}...`
-                                              : nameVal}
-                                      </div>
-
-                                      {/* Data cells */}
-                                      {!detailOpen &&
-                                          dataColumnKeys.map((key, i) => {
-                                              const rawText =
-                                                  row[key] != null
-                                                      ? String(row[key])
-                                                      : '-';
-                                              const text = formatCellValue(key, rawText);
-                                              return (
-                                                  <div
-                                                      key={key}
-                                                      title={text}
-                                                      className={`px-4 py-2.5 text-xs truncate border-b border-gray-300 flex-1 min-w-0 ${
-                                                          i < dataColumnKeys.length - 1
-                                                              ? 'border-r border-gray-300'
-                                                              : ''
-                                                      }`}
-                                                  >
-                                                      {text}
-                                                  </div>
-                                              );
-                                          })}
+                                  <div
+                                      key={rowIndex}
+                                      className={`px-4 py-2.5 text-xs font-normal whitespace-nowrap border-b border-b-gray-300 border-r border-r-gray-300 border-l border-l-gray-300 bg-[#EAEEFF] text-right cursor-pointer ${
+                                          hasSelection && !isSelected ? 'text-gray-300' : ''
+                                      } ${isSelected ? 'ring-1 ring-inset ring-blue-400 relative z-10' : ''}`}
+                                      style={{ width: '160px', minWidth: '160px', maxWidth: '160px' }}
+                                      title={nameVal}
+                                      onClick={() => setActiveRowKey(isSelected ? null : String(rowIndex))}
+                                  >
+                                      {nameVal.length > 18 ? `${nameVal.slice(0, 18)}...` : nameVal}
                                   </div>
                               );
                           })}
                       </div>
-                  </div>
 
-                  {/* Detail panel */}
-                  {detailOpen && activeRowKey !== null && (() => {
-                      const row = datasetSchema[parseInt(activeRowKey)];
-                      const nameVal = String(row[rowLabelKey] ?? '');
-
-                      return (
-                          <div className="w-72 shrink-0 flex flex-col overflow-hidden border-l border-gray-300 bg-white">
-                              <div className="flex items-center justify-between px-5 py-3 border-b border-gray-300 shrink-0">
-                                  <span className="text-sm font-semibold">
-                                      {nameVal}
-                                  </span>
-
-                                  <button
-                                      onClick={() => setDetailOpen(false)}
-                                      className="text-gray-400 hover:text-gray-600 transition text-base leading-none px-1"
-                                      style={{
-                                          background: 'none',
-                                          border: 'none',
-                                          cursor: 'pointer'
-                                      }}
-                                  >
-                                      ✕
-                                  </button>
-                              </div>
-
-                              <div className="flex-1 overflow-auto px-5 py-4">
-                                  <div className="flex flex-col gap-4">
-                                      {Object.entries(row).map(([key, value]) => {
-                                          const text =
-                                              formatCellValue(key, value != null ? String(value) : '-');
-
-                                          return (
-                                              <div key={key} className="flex flex-col gap-0.5">
-                                                  <span className="text-[10px] font-medium text-gray-400 uppercase tracking-wider">
-                                                      {key}
-                                                  </span>
-
-                                                  <span className="text-xs">
-                                                      {text}
-                                                  </span>
+                      {/* RIGHT: data columns OR detail panel */}
+                      <div className="flex-1 min-w-0">
+                          {activeRowKey !== null ? (() => {
+                              const row = datasetSchema[parseInt(activeRowKey)];
+                              const nameVal = String(row[rowLabelKey] ?? '');
+                              const getField = (label: string) => {
+                                  const norm = (s: string) => s.toLowerCase().replace(/[\s_]+/g, '_');
+                                  const key = Object.keys(row).find(k => norm(k) === norm(label));
+                                  return key ? String(row[key] ?? '') : '';
+                              };
+                              const descVal = getField('description') || (dataColumnKeys[0] ? String(row[dataColumnKeys[0]] ?? '') : '');
+                              return (
+                                  <div className="bg-[#F6F6F6] border-0">
+                                      <div className="flex flex-row gap-1">
+                                          <div className="w-1/3 border-0 p-10 py-12.5">
+                                              <div className="text-3xl leading-8 font-bold uppercase">{nameVal}</div>
+                                              <div className="pt-5 text-sm font-normal">{descVal}</div>
+                                          </div>
+                                          <div className="w-1/3 border p-10 py-12.5">
+                                              <div className="inline-flex flex-col justify-start gap-2.5">
+                                                  <div className="text-base leading-8 font-bold uppercase">Metadata</div>
+                                                  {[
+                                                      'Type',
+                                                      'Source Name',
+                                                      'Reference Flag',
+                                                      'Reference Value',
+                                                      'Critical Data Element Flag',
+                                                      'Special Handling Category',
+                                                      'Business Data Attribute',
+                                                      'Data Quality',
+                                                  ].map((label) => (
+                                                      <React.Fragment key={label}>
+                                                          <div>{label}</div>
+                                                          <div className="border bg-white px-2.5 py-1.5 text-base font-semibold">
+                                                              {getField(label)}
+                                                          </div>
+                                                      </React.Fragment>
+                                                  ))}
                                               </div>
-                                          );
-                                      })}
+                                          </div>
+                                          <div className="w-1/3 border p-10 py-12.5">
+                                              
+                                          </div>
+                                      </div>
                                   </div>
-                              </div>
-                          </div>
-                      );
-                  })()}
+                              );
+                          })() : (
+                              <>
+                                  {/* Column headers */}
+                                  <div
+                                      className="sticky top-0 z-10 flex bg-gray-50"
+                                      style={{ boxShadow: 'inset 0 -1px 0 #d1d5db' }}
+                                  >
+                                      {dataColumnKeys.map((key, i, arr) => (
+                                          <div
+                                              key={key}
+                                              className={`border-t border-gray-300 text-left font-normal bg-[#F9F9F9] flex-1 min-w-0 flex items-center ${
+                                                  i < arr.length - 1 ? 'border-r border-gray-300' : ''
+                                              }`}
+                                          >
+                                              <span className="px-4 py-2.5 whitespace-nowrap leading-tight overflow-hidden text-ellipsis flex-1 min-w-0">
+                                                  {key}
+                                              </span>
+                                              <div data-property-1="Active" className="inline-flex items-center justify-start gap-2.5 self-stretch px-0.75">
+                                                  <div className="flex items-center justify-start gap-2.5 self-stretch rounded-[3px] outline-1 outline-[#c7c7c7]" />
+                                              </div>
+                                          </div>
+                                      ))}
+                                  </div>
+                                  {/* Data rows */}
+                                  {datasetSchema.map((row, rowIndex) => {
+                                      const isSelected = activeRowKey === String(rowIndex);
+                                      const hasSelection = activeRowKey !== null;
+                                      return (
+                                          <div
+                                              key={rowIndex}
+                                              className={`flex cursor-pointer relative ${
+                                                  isSelected ? 'ring-1 ring-inset ring-blue-400 z-10' : ''
+                                              }`}
+                                              onClick={() => setActiveRowKey(isSelected ? null : String(rowIndex))}
+                                          >
+                                              {dataColumnKeys.map((key, i) => {
+                                                  const rawText = row[key] != null ? String(row[key]) : '-';
+                                                  const text = formatCellValue(key, rawText);
+                                                  return (
+                                                      <div
+                                                          key={key}
+                                                          title={text}
+                                                          className={`text-xs border-b border-gray-300 flex-1 min-w-0 flex items-center ${
+                                                              i < dataColumnKeys.length - 1 ? 'border-r border-gray-300' : ''
+                                                          } ${isSelected ? 'bg-white' : ''}`}
+                                                      >
+                                                          <span className={`px-4 py-2.5 truncate flex-1 min-w-0 ${
+                                                              hasSelection && !isSelected ? 'text-gray-300' : ''
+                                                          }`}>
+                                                              {text}
+                                                          </span>
+                                                          <div data-property-1="Passive" className="inline-flex items-center justify-start gap-2.5 self-stretch px-0.75">
+                                                              <div className="flex items-center justify-start gap-2.5 self-stretch rounded-[3px] bg-[#c7c7c7] outline-1" />
+                                                          </div>
+                                                      </div>
+                                                  );
+                                              })}
+                                          </div>
+                                      );
+                                  })}
+                              </>
+                          )}
+                      </div>
 
-
-                  {/* Details sidebar button - hidden */}
-                <div className="w-16 shrink-0 flex-col items-center pt-6 border-l border-gray-300 bg-white">
-                    <button
-                        disabled={activeRowKey === null}
-                        onClick={() => setDetailOpen(true)}
-                        className={`flex flex-col items-center gap-1.5 py-2 px-1 text-[11px] font-medium transition-colors ${
-                            activeRowKey !== null
-                                ? 'hover:text-gray-800 cursor-pointer'
-                                : 'text-gray-300 cursor-not-allowed'
-                        }`}
-                    >
-                        <svg
-                            width="16"
-                            height="16"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                            strokeWidth="1.8"
-                        >
-                            <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 012-2h2a2 2 0 012 2M9 5a2 2 0 012 2"
-                            />
-                        </svg>
-
-                        <span>Details</span>
-                    </button>
-                </div>
+                  </div>
               </div>
           </div>
       )}
@@ -448,7 +435,7 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                 <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
                 </svg>
-                Details
+                Details more
               </button>
             </div>
 

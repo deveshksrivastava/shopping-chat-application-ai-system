@@ -165,134 +165,169 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
               <div className="flex-1 min-h-0 flex overflow-hidden">
 
                   {/* Scrollable table area */}
-                  <div className="flex-1 min-w-0 overflow-auto pl-6">
-                      {/* Sticky full-width header row */}
-                      <div
-                          className="sticky top-0 z-20 flex bg-white"
-                          style={{ boxShadow: 'inset 0 -1px 0 #d1d5db' }}
-                      >
-                          {/* Label column spacer */}
-                          <div
-                              className="sticky left-0 z-10 shrink-0 h-12 bg-white border-r border-r-gray-300"
-                              style={{ width: '160px', minWidth: '160px', maxWidth: '160px' }}
-                          />
-                          {/* Column headers */}
-                          {dataColumnKeys.map((key, i, arr) => (
-                              <div
-                                  key={key}
-                                  className={`border-t border-gray-300 text-left font-normal bg-[#F9F9F9] flex-1 min-w-0 flex items-center ${
-                                      i < arr.length - 1 ? 'border-r border-gray-300' : ''
-                                  }`}
-                              >
-                                  <span className="px-4 py-2.5 whitespace-nowrap leading-tight overflow-hidden text-ellipsis flex-1 min-w-0">
-                                      {key}
-                                  </span>
-                                  <div data-property-1="Active" className="inline-flex items-center justify-start gap-2.5 self-stretch px-0.75">
-                                      <div className="flex items-center justify-start gap-2.5 self-stretch rounded-[3px] outline-1 outline-[#c7c7c7]" />
-                                  </div>
-                              </div>
-                          ))}
-                      </div>
+                  {/* Table area — switches layout when detail panel is open */}
+                  {detailOpen && activeRowKey !== null ? (
+                      /* Detail open: label column on left, detail panel fills right */
+                      <div className="flex-1 min-w-0 flex overflow-hidden pl-6">
 
-                      {/* Full-width data rows — label cell + data cells in one row */}
-                      {datasetSchema.map((row, rowIndex) => {
-                          const nameVal = row[rowLabelKey] != null ? String(row[rowLabelKey]) : '-';
-                          const isSelected = activeRowKey === String(rowIndex);
-                          const hasSelection = activeRowKey !== null;
-                          return (
-                              <div
-                                  key={rowIndex}
-                                  className={`flex cursor-pointer relative ${
-                                      isSelected ? 'ring-1 ring-red-500 z-10' : ''
-                                  }`}
-                                  onClick={() => {
-                                      if (isSelected) { setActiveRowKey(null); setDetailOpen(false); }
-                                      else { setActiveRowKey(String(rowIndex)); }
-                                  }}
-                              >
-                                  {/* Label cell — sticky left */}
-                                  <div
-                                      className={`sticky left-0 z-10 shrink-0 px-4 py-2.5 text-xs font-normal whitespace-nowrap border-b border-b-gray-300 border-r border-r-gray-300 border-l border-l-gray-300 bg-[#EAEEFF] text-right ${
-                                          hasSelection && !isSelected ? 'text-gray-300' : ''
-                                      }`}
-                                      style={{ width: '160px', minWidth: '160px', maxWidth: '160px' }}
-                                      title={nameVal}
-                                  >
-                                      {nameVal.length > 18 ? `${nameVal.slice(0, 18)}...` : nameVal}
-                                  </div>
-                                  {/* Data cells */}
-                                  {dataColumnKeys.map((key, i) => {
-                                      const rawText = row[key] != null ? String(row[key]) : '-';
-                                      const text = formatCellValue(key, rawText);
-                                      return (
-                                          <div
-                                              key={key}
-                                              title={text}
-                                              className={`text-xs border-b border-gray-300 flex-1 min-w-0 flex items-center ${
-                                                  i < dataColumnKeys.length - 1 ? 'border-r border-gray-300' : ''
-                                              } ${isSelected ? 'bg-white' : ''}`}
-                                          >
-                                              <span className={`px-4 py-2.5 truncate flex-1 min-w-0 ${
-                                                  hasSelection && !isSelected ? 'text-gray-300' : ''
-                                              }`}>
-                                                  {text}
-                                              </span>
-                                              <div data-property-1="Passive" className="inline-flex items-center justify-start gap-2.5 self-stretch px-0.75">
-                                                  <div className="flex items-center justify-start gap-2.5 self-stretch rounded-[3px] bg-[#c7c7c7] outline-1" />
+                          {/* Left: scrollable label column */}
+                          <div className="shrink-0 overflow-y-auto" style={{ width: '160px', minWidth: '160px', maxWidth: '160px' }}>
+                              <div className="h-12 border-r border-gray-300 bg-white" />
+                              {datasetSchema.map((row, rowIndex) => {
+                                  const nameVal = row[rowLabelKey] != null ? String(row[rowLabelKey]) : '-';
+                                  const isSelected = activeRowKey === String(rowIndex);
+                                  const hasSelection = activeRowKey !== null;
+                                  return (
+                                      <div
+                                          key={rowIndex}
+                                          className={`px-4 py-2.5 text-xs font-normal whitespace-nowrap border-b border-b-gray-300 border-r border-r-gray-300 border-l border-l-gray-300 bg-[#EAEEFF] text-right cursor-pointer ${
+                                              hasSelection && !isSelected ? 'text-gray-300' : ''
+                                          } ${isSelected ? 'ring-1 ring-inset ring-red-500 relative z-10' : ''}`}
+                                          style={{ width: '160px', minWidth: '160px', maxWidth: '160px' }}
+                                          title={nameVal}
+                                          onClick={() => {
+                                              if (isSelected) { setActiveRowKey(null); setDetailOpen(false); }
+                                              else { setActiveRowKey(String(rowIndex)); }
+                                          }}
+                                      >
+                                          {nameVal.length > 18 ? `${nameVal.slice(0, 18)}...` : nameVal}
+                                      </div>
+                                  );
+                              })}
+                          </div>
+
+                          {/* Right: detail panel fills the area from top */}
+                          <div className="flex-1 min-w-0 overflow-auto">
+                              {(() => {
+                                  const row = datasetSchema[parseInt(activeRowKey)];
+                                  const nameVal = String(row[rowLabelKey] ?? '');
+                                  const getField = (label: string) => {
+                                      const norm = (s: string) => s.toLowerCase().replace(/[\s_]+/g, '_');
+                                      const key = Object.keys(row).find(k => norm(k) === norm(label));
+                                      return key ? String(row[key] ?? '') : '';
+                                  };
+                                  const descVal = getField('description') || (dataColumnKeys[0] ? String(row[dataColumnKeys[0]] ?? '') : '');
+                                  return (
+                                      <div className="bg-[#F6F6F6] min-h-full">
+                                          <div className="flex flex-row gap-1">
+                                              <div className="w-1/3  p-10 py-12.5">
+                                                  <div className="text-3xl leading-8 font-bold uppercase">{nameVal}</div>
+                                                  <div className="pt-5 text-sm font-normal">{descVal}</div>
+                                              </div>
+                                              <div className="w-1/3  p-10 py-12.5">
+                                                  <div className="inline-flex flex-col justify-start gap-2.5">
+                                                      <div className="text-base leading-8 font-bold uppercase">Metadata</div>
+                                                      {[
+                                                          'Type',
+                                                          'Source Name',
+                                                          'Reference Flag',
+                                                          'Reference Value',
+                                                          'Critical Data Element Flag',
+                                                          'Special Handling Category',
+                                                          'Business Data Attribute',
+                                                          'Data Quality',
+                                                      ].map((label) => (
+                                                          <React.Fragment key={label}>
+                                                              <div>{label}</div>
+                                                              <div className=" bg-white px-2.5 py-1.5 text-base font-semibold">
+                                                                  {getField(label)}
+                                                              </div>
+                                                          </React.Fragment>
+                                                      ))}
+                                                  </div>
+                                              </div>
+                                              <div className="w-1/3 p-10 py-12.5">
                                               </div>
                                           </div>
-                                      );
-                                  })}
-                              </div>
-                          );
-                      })}
+                                      </div>
+                                  );
+                              })()}
+                          </div>
 
-                      {/* Detail panel — below rows, toggled by Detail button */}
-                      {detailOpen && activeRowKey !== null && (() => {
-                          const row = datasetSchema[parseInt(activeRowKey)];
-                          const nameVal = String(row[rowLabelKey] ?? '');
-                          const getField = (label: string) => {
-                              const norm = (s: string) => s.toLowerCase().replace(/[\s_]+/g, '_');
-                              const key = Object.keys(row).find(k => norm(k) === norm(label));
-                              return key ? String(row[key] ?? '') : '';
-                          };
-                          const descVal = getField('description') || (dataColumnKeys[0] ? String(row[dataColumnKeys[0]] ?? '') : '');
-                          return (
-                              <div className="bg-[#F6F6F6] border-0">
-                                  <div className="flex flex-row gap-1">
-                                      <div className="w-1/3 border-0 p-10 py-12.5">
-                                          <div className="text-3xl leading-8 font-bold uppercase">{nameVal}</div>
-                                          <div className="pt-5 text-sm font-normal">{descVal}</div>
-                                      </div>
-                                      <div className="w-1/3 border p-10 py-12.5">
-                                          <div className="inline-flex flex-col justify-start gap-2.5">
-                                              <div className="text-base leading-8 font-bold uppercase">Metadata</div>
-                                              {[
-                                                  'Type',
-                                                  'Source Name',
-                                                  'Reference Flag',
-                                                  'Reference Value',
-                                                  'Critical Data Element Flag',
-                                                  'Special Handling Category',
-                                                  'Business Data Attribute',
-                                                  'Data Quality',
-                                              ].map((label) => (
-                                                  <React.Fragment key={label}>
-                                                      <div>{label}</div>
-                                                      <div className="border bg-white px-2.5 py-1.5 text-base font-semibold">
-                                                          {getField(label)}
-                                                      </div>
-                                                  </React.Fragment>
-                                              ))}
-                                          </div>
-                                      </div>
-                                      <div className="w-1/3 border p-10 py-12.5">
+                      </div>
+                  ) : (
+                      /* Normal table: full-width rows, single red ring on selected row */
+                      <div className="flex-1 min-w-0 overflow-auto pl-6">
+
+                          {/* Sticky full-width header row */}
+                          <div
+                              className="sticky top-0 z-20 flex bg-white"
+                              style={{ boxShadow: 'inset 0 -1px 0 #d1d5db' }}
+                          >
+                              <div
+                                  className="sticky left-0 z-10 shrink-0 h-12 bg-white border-r border-r-gray-300"
+                                  style={{ width: '160px', minWidth: '160px', maxWidth: '160px' }}
+                              />
+                              {dataColumnKeys.map((key, i, arr) => (
+                                  <div
+                                      key={key}
+                                      className={`border-t border-gray-300 text-left font-normal bg-[#F9F9F9] flex-1 min-w-0 flex items-center ${
+                                          i < arr.length - 1 ? 'border-r border-gray-300' : ''
+                                      }`}
+                                  >
+                                      <span className="px-4 py-2.5 whitespace-nowrap leading-tight overflow-hidden text-ellipsis flex-1 min-w-0">
+                                          {key}
+                                      </span>
+                                      <div data-property-1="Active" className="inline-flex items-center justify-start gap-2.5 self-stretch px-0.75">
+                                          <div className="flex items-center justify-start gap-2.5 self-stretch rounded-[3px] outline-1 outline-[#c7c7c7]" />
                                       </div>
                                   </div>
-                              </div>
-                          );
-                      })()}
-                  </div>
+                              ))}
+                          </div>
+
+                          {/* Full-width data rows — single ring spans label + data cells */}
+                          {datasetSchema.map((row, rowIndex) => {
+                              const nameVal = row[rowLabelKey] != null ? String(row[rowLabelKey]) : '-';
+                              const isSelected = activeRowKey === String(rowIndex);
+                              const hasSelection = activeRowKey !== null;
+                              return (
+                                  <div
+                                      key={rowIndex}
+                                      className={`flex cursor-pointer relative ${
+                                          isSelected ? 'ring-1 z-10' : ''
+                                      }`}
+                                      onClick={() => {
+                                          if (isSelected) { setActiveRowKey(null); setDetailOpen(false); }
+                                          else { setActiveRowKey(String(rowIndex)); }
+                                      }}
+                                  >
+                                      <div
+                                          className={`sticky left-0 z-10 shrink-0 px-4 py-2.5 text-xs font-normal whitespace-nowrap border-b border-b-gray-300 border-r border-r-gray-300 border-l border-l-gray-300 bg-[#EAEEFF] text-right ${
+                                              hasSelection && !isSelected ? 'text-gray-300' : ''
+                                          }`}
+                                          style={{ width: '160px', minWidth: '160px', maxWidth: '160px' }}
+                                          title={nameVal}
+                                      >
+                                          {nameVal.length > 18 ? `${nameVal.slice(0, 18)}...` : nameVal}
+                                      </div>
+                                      {dataColumnKeys.map((key, i) => {
+                                          const rawText = row[key] != null ? String(row[key]) : '-';
+                                          const text = formatCellValue(key, rawText);
+                                          return (
+                                              <div
+                                                  key={key}
+                                                  title={text}
+                                                  className={`text-xs border-b border-gray-300 flex-1 min-w-0 flex items-center ${
+                                                      i < dataColumnKeys.length - 1 ? 'border-r border-gray-300' : ''
+                                                  } ${isSelected ? 'bg-white' : ''}`}
+                                              >
+                                                  <span className={`px-4 py-2.5 truncate flex-1 min-w-0 ${
+                                                      hasSelection && !isSelected ? 'text-gray-300' : ''
+                                                  }`}>
+                                                      {text}
+                                                  </span>
+                                                  <div data-property-1="Passive" className="inline-flex items-center justify-start gap-2.5 self-stretch px-0.75">
+                                                      <div className="flex items-center justify-start gap-2.5 self-stretch rounded-[3px] bg-[#c7c7c7] outline-1" />
+                                                  </div>
+                                              </div>
+                                          );
+                                      })}
+                                  </div>
+                              );
+                          })}
+
+                      </div>
+                  )}
 
                   {/* RIGHT: Detail button strip — fixed, never scrolls away */}
                   <div className="shrink-0 flex flex-col items-center bg-white border-l border-gray-200" style={{ width: '64px' }}>

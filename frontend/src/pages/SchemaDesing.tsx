@@ -122,7 +122,7 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
           <div className="flex-1 min-h-0 flex flex-col overflow-hidden pt-8">
 
               {/* Toolbar - always visible, outside scroll */}
-              <div className="shrink-0 flex items-center pl-6 pr-16 bg-white h-16">
+              <div className="shrink-0 flex items-center pl-6 pr-16 bg-white">
                   <div style={{ width: '160px', minWidth: '160px' }} />
 
                   <div className="flex flex-1 items-center justify-between border-t border-l border-r border-gray-300 px-3 py-2">
@@ -346,17 +346,6 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
       )}
 
 
-
-
-
-
-
-
-
-
-
-
-
       {/* Transposed Table View */}
       {isTransposed && (
         <div className="flex-1 min-h-0 flex flex-col overflow-hidden pt-8">
@@ -388,7 +377,6 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
 
           {/* Table + panels */}
           <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
-
             <div className="pl-6 pr-16">
               <div className="overflow-x-auto">
                 <table className="min-w-max border-collapse">

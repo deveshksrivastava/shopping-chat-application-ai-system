@@ -122,7 +122,7 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
           <div className="flex-1 min-h-0 flex flex-col overflow-hidden pt-8">
 
               {/* Toolbar - always visible, outside scroll */}
-              <div className="shrink-0 flex items-center pl-6 pr-16 bg-white">
+              <div className="shrink-0 flex items-center pl-6 pr-24 bg-white">
                   <div style={{ width: '160px', minWidth: '160px' }} />
 
                   <div className="flex flex-1 items-center justify-between border-t border-l border-r border-gray-300 px-3 py-2">
@@ -148,7 +148,7 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                                       fill="black"
                                   />
                               </svg>
-                              Transpose View test
+                              Transpose View
                           </button>
 
                           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
@@ -161,8 +161,22 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                   </div>
               </div>
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
               {/* Table + detail button strip */}
-              <div className="flex-1 min-h-0 flex overflow-hidden">
+              <div className="flex-1 min-h-0 flex overflow-hidden pr-8">
 
                   {/* Scrollable table area */}
                   {/* Table area — switches layout when detail panel is open */}
@@ -180,7 +194,8 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                                   return (
                                       <div
                                           key={rowIndex}
-                                          className={`px-4 py-2.5 text-xs font-normal whitespace-nowrap border-b border-b-gray-300 border-r border-r-gray-300 border-l border-l-gray-300 bg-[#EAEEFF] text-right cursor-pointer ${
+                                          className={`px-4 py-2.5 text-xs font-normal whitespace-nowrap border-b border-b-gray-300 border-r border-r-gray-300 border-l border-l-gray-300 
+                                            bg-[#EAEEFF] text-right cursor-pointer ${
                                               hasSelection && !isSelected ? 'text-gray-300' : ''
                                           } ${isSelected ? 'ring-1 ring-inset ring-red-500 relative z-10' : ''}`}
                                           style={{ width: '160px', minWidth: '160px', maxWidth: '160px' }}
@@ -244,6 +259,17 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                               })()}
                           </div>
 
+
+
+
+
+
+
+
+
+
+
+
                       </div>
                   ) : (
                       /* Normal table: full-width rows, single red ring on selected row */
@@ -268,9 +294,9 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                                       <span className="px-4 py-2.5 whitespace-nowrap leading-tight overflow-hidden text-ellipsis flex-1 min-w-0">
                                           {key}
                                       </span>
-                                      <div data-property-1="Active" className="inline-flex items-center justify-start gap-2.5 self-stretch px-0.75">
+                                      {/* <div data-property-1="Active" className="inline-flex items-center justify-start gap-2.5 self-stretch px-0.75">
                                           <div className="flex items-center justify-start gap-2.5 self-stretch rounded-[3px] outline-1 outline-[#c7c7c7]" />
-                                      </div>
+                                      </div> */}
                                   </div>
                               ))}
                           </div>
@@ -278,13 +304,15 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                           {/* Full-width data rows — single ring spans label + data cells */}
                           {datasetSchema.map((row, rowIndex) => {
                               const nameVal = row[rowLabelKey] != null ? String(row[rowLabelKey]) : '-';
-                              const isSelected = activeRowKey === String(rowIndex);
+                              const isSelected  = activeRowKey === String(rowIndex);
                               const hasSelection = activeRowKey !== null;
                               return (
                                   <div
                                       key={rowIndex}
                                       className={`flex cursor-pointer relative ${
-                                          isSelected ? 'ring-1 z-10' : ''
+                                          isSelected
+                                              ? 'ring-1 ring-gray-400 border-b border-b-gray-400 z-10'
+                                              : 'border-b border-b-gray-300'
                                       }`}
                                       onClick={() => {
                                           if (isSelected) { setActiveRowKey(null); setDetailOpen(false); }
@@ -292,7 +320,7 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                                       }}
                                   >
                                       <div
-                                          className={`sticky left-0 z-10 shrink-0 px-4 py-2.5 text-xs font-normal whitespace-nowrap border-b border-b-gray-300 border-r border-r-gray-300 border-l border-l-gray-300 bg-[#EAEEFF] text-right ${
+                                          className={`sticky left-0 z-10 shrink-0 px-4 py-2.5 text-xs font-normal whitespace-nowrap border-r border-r-gray-300 border-l border-l-gray-300 bg-[#EAEEFF] text-right ${
                                               hasSelection && !isSelected ? 'text-gray-300' : ''
                                           }`}
                                           style={{ width: '160px', minWidth: '160px', maxWidth: '160px' }}
@@ -307,7 +335,7 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                                               <div
                                                   key={key}
                                                   title={text}
-                                                  className={`text-xs border-b border-gray-300 flex-1 min-w-0 flex items-center ${
+                                                  className={`text-xs flex-1 min-w-0 flex items-center ${
                                                       i < dataColumnKeys.length - 1 ? 'border-r border-gray-300' : ''
                                                   } ${isSelected ? 'bg-white' : ''}`}
                                               >
@@ -316,9 +344,9 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                                                   }`}>
                                                       {text}
                                                   </span>
-                                                  <div data-property-1="Passive" className="inline-flex items-center justify-start gap-2.5 self-stretch px-0.75">
+                                                  {/* <div data-property-1="Passive" className="inline-flex items-center justify-start gap-2.5 self-stretch px-0.75">
                                                       <div className="flex items-center justify-start gap-2.5 self-stretch rounded-[3px] bg-[#c7c7c7] outline-1" />
-                                                  </div>
+                                                  </div> */}
                                               </div>
                                           );
                                       })}
@@ -361,7 +389,7 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
         <div className="flex-1 min-h-0 flex flex-col overflow-hidden pt-8">
 
           {/* Toolbar — always visible, outside scroll */}
-          <div className="shrink-0 flex items-center pl-6 pr-16 bg-white">
+          <div className="shrink-0 flex items-center pl-6 pr-24 bg-white">
             <div style={{ width: '160px', minWidth: '160px' }} />
             <div className="flex flex-1 items-center justify-between border-t border-l border-r border-gray-200 px-3 py-2">
               <button

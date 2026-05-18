@@ -434,10 +434,8 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                             return (
                                 <div
                                     key={`header-${index}`}
-                                    onClick={index === 0 ? undefined : () => setActiveColIndex(activeColIndex === index ? null : index)}
-                                    className={`px-4 py-2.5 text-left font-normal whitespace-nowrap leading-tight overflow-hidden text-ellipsis bg-[#EAEEFF] ${
-                                        index === 0 ? '' : 'cursor-pointer select-none'
-                                    } ${
+                                    onClick={() => setActiveColIndex(activeColIndex === index ? null : index)}
+                                    className={`px-4 py-2.5 text-left font-normal whitespace-nowrap leading-tight overflow-hidden text-ellipsis bg-[#EAEEFF] cursor-pointer select-none ${
                                         isColSelected
                                             ? 'border-t border-l border-r border-t-gray-500 border-l-gray-500 border-r-gray-500'
                                             : 'border-t border-gray-300'
@@ -478,7 +476,8 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                                         <div
                                             key={`${row.field}-${valueIndex}`}
                                             title={text}
-                                            className={`px-4 py-2.5 text-xs whitespace-nowrap overflow-hidden shrink-0 ${
+                                            onClick={() => setActiveColIndex(activeColIndex === valueIndex ? null : valueIndex)}
+                                            className={`px-4 py-2.5 text-xs whitespace-nowrap overflow-hidden shrink-0 cursor-pointer select-none ${
                                                 isColSelected
                                                     ? `bg-white border-l border-r border-l-gray-500 border-r-gray-500 ${
                                                           isLastBodyRow

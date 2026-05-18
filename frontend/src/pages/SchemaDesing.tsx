@@ -414,8 +414,10 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
           </div>
 
           {/* Table + panels */}
-          <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
-            <div className="pl-6 pr-16">
+          <div className="flex-1 min-h-0 flex overflow-hidden">
+
+            {/* Scrollable table area */}
+            <div className="flex-1 min-w-0 overflow-auto pl-6 pr-4">
               <div className="overflow-x-auto">
                 <div className="inline-flex flex-col min-w-max">
                     {/* Header row */}
@@ -430,7 +432,12 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                         {transposedData[0]?.values.map((value, index) => (
                             <div
                                 key={`header-${index}`}
-                                className="border-t border-gray-300 px-4 py-2.5 text-left font-normal whitespace-nowrap leading-tight overflow-hidden text-ellipsis bg-[#EAEEFF]"
+                                onClick={index === 0 ? undefined : () => setActiveColIndex(activeColIndex === index ? null : index)}
+                                className={`border-t border-gray-300 px-4 py-2.5 text-left font-normal whitespace-nowrap leading-tight overflow-hidden text-ellipsis bg-[#EAEEFF] ${
+                                    index === 0 ? '' : 'cursor-pointer select-none'
+                                } ${
+                                    activeColIndex !== null && activeColIndex !== index ? 'text-gray-300' : ''
+                                }`}
                                 style={{ width: '160px', minWidth: '160px', maxWidth: '160px' }}
                                 title={String(value ?? '-')}
                             >
@@ -447,7 +454,9 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                         rowIndex === 0 ? null : (
                             <div key={row.field || rowIndex} className="flex">
                                 <div
-                                    className="border-b border-b-gray-200 border-r border-r-gray-200 border-l border-l-gray-200 px-4 py-2.5 text-xs font-normal truncate bg-white shrink-0 text-right"
+                                    className={`border-b border-b-gray-200 border-r border-r-gray-200 border-l border-l-gray-200 px-4 py-2.5 text-xs font-normal truncate bg-white shrink-0 text-right ${
+                                        activeColIndex !== null ? 'text-gray-300' : ''
+                                    }`}
                                     style={{ width: '160px', minWidth: '160px', maxWidth: '160px' }}
                                     title={formatFieldName(row.field)}
                                 >
@@ -456,11 +465,16 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                                 {row.values.map((value, valueIndex) => {
                                     const rawText = value != null ? String(value) : '-';
                                     const text = formatCellValue(row.field, rawText);
+                                    const isColSelected = activeColIndex === valueIndex;
                                     return (
                                         <div
                                             key={`${row.field}-${valueIndex}`}
                                             title={text}
-                                            className="border-b border-r border-gray-300 last:border-r-0 px-4 py-2.5 text-xs whitespace-nowrap overflow-hidden shrink-0"
+                                            className={`border-b border-r border-gray-300 last:border-r-0 px-4 py-2.5 text-xs whitespace-nowrap overflow-hidden shrink-0 ${
+                                                isColSelected
+                                                    ? 'bg-white'
+                                                    : activeColIndex !== null ? 'text-gray-300' : ''
+                                            }`}
                                             style={{ width: '160px', minWidth: '160px', maxWidth: '160px' }}
                                         >
                                             {text.length > 20 ? `${text.slice(0, 20)}...` : text}
@@ -474,11 +488,11 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
               </div>
             </div>
 
-            {/* Transposed detail panel */}
+            {/* Transposed detail panel — side panel when open */}
             {detailOpen && activeColIndex !== null && (() => {
               const colName = String(transposedData[0]?.values[activeColIndex] ?? '');
               return (
-                <div className="flex-1 flex flex-col overflow-hidden border-l border-gray-200 bg-white">
+                <div className="shrink-0 w-80 flex flex-col overflow-hidden border-l border-gray-200 bg-white">
                   <div className="flex items-center justify-between px-5 py-3 border-b border-gray-100 shrink-0">
                     <span className="text-sm font-semibold text-gray-700">{colName}</span>
                     <button onClick={() => setDetailOpen(false)} className="text-gray-400 hover:text-gray-600 transition text-base leading-none px-1" style={{ background: 'none', border: 'none', cursor: 'pointer' }}>✕</button>
@@ -500,19 +514,25 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
               );
             })()}
 
-            {/* Details sidebar button — hidden */}
-            <div className="hidden w-16 shrink-0 flex-col items-center pt-6 border-l border-gray-100 bg-white">
+            {/* Detail button strip — always visible */}
+            <div className="shrink-0 flex flex-col items-center bg-white border-l border-gray-200" style={{ width: '64px' }}>
+              <div className="h-12 w-full border-b border-gray-200" />
               <button
                 disabled={activeColIndex === null}
-                onClick={() => setDetailOpen(true)}
-                className={`flex flex-col items-center gap-1.5 py-2 px-1 text-[11px] font-medium transition-colors ${
-                  activeColIndex !== null ? 'text-gray-500 hover:text-gray-800 cursor-pointer' : 'text-gray-300 cursor-not-allowed'
+                onClick={() => setDetailOpen(prev => !prev)}
+                className={`flex flex-col items-center gap-1.5 py-3 px-1 text-[11px] font-medium transition-colors ${
+                  activeColIndex !== null
+                    ? detailOpen
+                      ? 'text-blue-600 cursor-pointer'
+                      : 'text-gray-600 hover:text-gray-900 cursor-pointer'
+                    : 'text-gray-300 cursor-not-allowed'
                 }`}
+                style={{ background: 'none', border: 'none' }}
               >
                 <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
                 </svg>
-                Details more
+                Detail
               </button>
             </div>
 

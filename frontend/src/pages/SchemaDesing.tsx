@@ -429,24 +429,31 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                             className="border-r border-gray-300 bg-white p-0 shrink-0"
                             style={{ width: '160px', minWidth: '160px', maxWidth: '160px' }}
                         />
-                        {transposedData[0]?.values.map((value, index) => (
-                            <div
-                                key={`header-${index}`}
-                                onClick={index === 0 ? undefined : () => setActiveColIndex(activeColIndex === index ? null : index)}
-                                className={`border-t border-gray-300 px-4 py-2.5 text-left font-normal whitespace-nowrap leading-tight overflow-hidden text-ellipsis bg-[#EAEEFF] ${
-                                    index === 0 ? '' : 'cursor-pointer select-none'
-                                } ${
-                                    activeColIndex !== null && activeColIndex !== index ? 'text-gray-300' : ''
-                                }`}
-                                style={{ width: '160px', minWidth: '160px', maxWidth: '160px' }}
-                                title={String(value ?? '-')}
-                            >
-                                {(() => {
-                                    const v = String(value ?? '-');
-                                    return v.length > 20 ? `${v.slice(0, 20)}...` : v;
-                                })()}
-                            </div>
-                        ))}
+                        {transposedData[0]?.values.map((value, index) => {
+                            const isColSelected = activeColIndex === index;
+                            return (
+                                <div
+                                    key={`header-${index}`}
+                                    onClick={index === 0 ? undefined : () => setActiveColIndex(activeColIndex === index ? null : index)}
+                                    className={`px-4 py-2.5 text-left font-normal whitespace-nowrap leading-tight overflow-hidden text-ellipsis bg-[#EAEEFF] ${
+                                        index === 0 ? '' : 'cursor-pointer select-none'
+                                    } ${
+                                        isColSelected
+                                            ? 'border-t border-l border-r border-t-gray-500 border-l-gray-500 border-r-gray-500'
+                                            : 'border-t border-gray-300'
+                                    } ${
+                                        activeColIndex !== null && !isColSelected ? 'text-gray-300' : ''
+                                    }`}
+                                    style={{ width: '160px', minWidth: '160px', maxWidth: '160px' }}
+                                    title={String(value ?? '-')}
+                                >
+                                    {(() => {
+                                        const v = String(value ?? '-');
+                                        return v.length > 20 ? `${v.slice(0, 20)}...` : v;
+                                    })()}
+                                </div>
+                            );
+                        })}
                     </div>
 
                     {/* Body rows */}
@@ -466,14 +473,19 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                                     const rawText = value != null ? String(value) : '-';
                                     const text = formatCellValue(row.field, rawText);
                                     const isColSelected = activeColIndex === valueIndex;
+                                    const isLastBodyRow = rowIndex === transposedData.length - 1;
                                     return (
                                         <div
                                             key={`${row.field}-${valueIndex}`}
                                             title={text}
-                                            className={`border-b border-r border-gray-300 last:border-r-0 px-4 py-2.5 text-xs whitespace-nowrap overflow-hidden shrink-0 ${
+                                            className={`px-4 py-2.5 text-xs whitespace-nowrap overflow-hidden shrink-0 ${
                                                 isColSelected
-                                                    ? 'bg-white'
-                                                    : activeColIndex !== null ? 'text-gray-300' : ''
+                                                    ? `bg-white border-l border-r border-l-gray-500 border-r-gray-500 ${
+                                                          isLastBodyRow
+                                                              ? 'border-b border-b-gray-500'
+                                                              : 'border-b border-b-gray-200'
+                                                      }`
+                                                    : `border-b border-r border-gray-300 last:border-r-0 ${activeColIndex !== null ? 'text-gray-300' : ''}`
                                             }`}
                                             style={{ width: '160px', minWidth: '160px', maxWidth: '160px' }}
                                         >

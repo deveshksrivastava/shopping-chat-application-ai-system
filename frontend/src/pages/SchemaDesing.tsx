@@ -385,178 +385,312 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
 
 
       {/* Transposed Table View */}
-      {isTransposed && (
-        <div className="flex-1 min-h-0 flex flex-col overflow-hidden pt-8">
+{isTransposed && (
+  <div className="grid grid-cols-[96px_1fr]">
+    <div>
+      <div className="flex min-h-0  flex-col overflow-hidden pt-9">
+        
+        {/* Toolbar - Transpose View & Normal View */}
+        <div
+          className={`shrink-0 flex items-center pl-0 pr-24 bg-white`}
+          style={{ width: '160px', minWidth: '160px' }}
+        >
+          <div className="flex flex-1 items-center justify-between border-t border-l border-r border-gray-300 px-3 py-2">
+            
+            <button
+              onClick={onClose}
+              className="flex items-center gap-1.5 py-1 text-xs"
+            >
+              <FilledChevronHorizontalSchema
+                p_color="black"
+                width="16"
+                height="16"
+              />
+              <span className="text-black text-base font-semibold uppercase">
+                {selectedDatasetItem.title}
+              </span>
+            </button>
 
-          {/* Toolbar — always visible, outside scroll */}
-          <div className="shrink-0 flex items-center pl-6 pr-24 bg-white">
-            <div style={{ width: '160px', minWidth: '160px' }} />
-            <div className="flex flex-1 items-center justify-between border-t border-l border-r border-gray-200 px-3 py-2">
-              <button
-                onClick={onClose}
-                className="flex items-center gap-1.5 py-1 text-xs text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded transition"
-              >
-                <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-                </svg>
-                <span className="text-[13px] font-semibold">Home</span>
-              </button>
+            <div className="flex flex-row items-center">
               <button
                 onClick={() => setIsTransposed(false)}
-                className="flex items-center gap-1.5 px-2 py-1 text-xs text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded transition"
+                className="flex items-center gap-1.5 px-2 py-1 text-xs"
               >
-                <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4" />
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path d="..." fill="black" />
                 </svg>
-                Normal View
+
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 18 18"
+                  fill="none"
+                >
+                  <path d="..." fill="#C7C7C7" />
+                </svg>
               </button>
             </div>
           </div>
+        </div>
 
-          {/* Table + panels */}
-          <div className="flex-1 min-h-0 flex overflow-hidden">
-
-            {/* Scrollable table area */}
-            <div className="flex-1 min-w-0 overflow-auto pl-6 pr-4">
-              <div className="overflow-x-auto">
-                <div className="inline-flex flex-col min-w-max">
-                    {/* Header row */}
+        {/* Table / Panels */}
+        <div className="flex-1 min-h-0 flex flex-col overflow-hidden pl-0 pr-24">
+          <div
+            className={`flex-auto ${
+              detailOpen && activeColIndex !== null
+                ? 'shrink-0'
+                : 'flex-1'
+            }`}
+          >
+            
+            {/* Header Row */}
+            <div className="sticky top-2.5 flex bg-gray-50">
+              <div
+                className="border-r border-gray bg-white p0 shrink-0 flex flex-row"
+                style={{
+                  width: '160px',
+                  minWidth: '160px',
+                  maxWidth: '160px',
+                }}
+              >
+                {transposedData[0]?.values.map((value, index) => {
+                  const isColSelected = activeColIndex === index;
+                  return (
                     <div
-                        className="sticky top-0 z-10 flex bg-gray-50"
-                        style={{ boxShadow: 'inset 0 -1px 0 #d1d5db' }}
-                    >
-                        <div
-                            className="border-r border-gray-300 bg-white p-0 shrink-0"
-                            style={{ width: '160px', minWidth: '160px', maxWidth: '160px' }}
-                        />
-                        {transposedData[0]?.values.map((value, index) => {
-                            const isColSelected = activeColIndex === index;
-                            return (
-                                <div
-                                    key={`header-${index}`}
-                                    onClick={() => setActiveColIndex(activeColIndex === index ? null : index)}
-                                    className={`px-4 py-2.5 text-left font-normal whitespace-nowrap leading-tight overflow-hidden text-ellipsis bg-[#EAEEFF] cursor-pointer select-none ${
-                                        isColSelected
-                                            ? 'border-t border-l border-r border-t-gray-500 border-l-gray-500 border-r-gray-500'
-                                            : 'border-t border-gray-300'
-                                    } ${
-                                        activeColIndex !== null && !isColSelected ? 'text-gray-300' : ''
-                                    }`}
-                                    style={{ width: '160px', minWidth: '160px', maxWidth: '160px' }}
-                                    title={String(value ?? '-')}
-                                >
-                                    {(() => {
-                                        const v = String(value ?? '-');
-                                        return v.length > 20 ? `${v.slice(0, 20)}...` : v;
-                                    })()}
-                                </div>
-                            );
-                        })}
-                    </div>
-
-                    {/* Body rows */}
-                    {transposedData.map((row, rowIndex) =>
-                        rowIndex === 0 ? null : (
-                            <div key={row.field || rowIndex} className="flex">
-                                <div
-                                    className={`border-b border-b-gray-200 border-r border-r-gray-200 border-l border-l-gray-200 px-4 py-2.5 text-xs font-normal truncate bg-white shrink-0 text-right ${
-                                        activeColIndex !== null ? 'text-gray-300' : ''
-                                    }`}
-                                    style={{ width: '160px', minWidth: '160px', maxWidth: '160px' }}
-                                    title={formatFieldName(row.field)}
-                                >
-                                    {formatFieldName(row.field)}
-                                </div>
-                                {row.values.map((value, valueIndex) => {
-                                    const rawText = value != null ? String(value) : '-';
-                                    const text = formatCellValue(row.field, rawText);
-                                    const isColSelected = activeColIndex === valueIndex;
-                                    const isLastBodyRow = rowIndex === transposedData.length - 1;
-                                    return (
-                                        <div
-                                            key={`${row.field}-${valueIndex}`}
-                                            title={text}
-                                            onClick={() => setActiveColIndex(activeColIndex === valueIndex ? null : valueIndex)}
-                                            className={`px-4 py-2.5 text-xs whitespace-nowrap overflow-hidden shrink-0 cursor-pointer select-none ${
-                                                isColSelected
-                                                    ? `bg-white border-l border-r border-l-gray-500 border-r-gray-500 ${
-                                                          isLastBodyRow
-                                                              ? 'border-b border-b-gray-500'
-                                                              : 'border-b border-b-gray-200'
-                                                      }`
-                                                    : `border-b border-r border-gray-300 last:border-r-0 ${activeColIndex !== null ? 'text-gray-300' : ''}`
-                                            }`}
-                                            style={{ width: '160px', minWidth: '160px', maxWidth: '160px' }}
-                                        >
-                                            {text.length > 20 ? `${text.slice(0, 20)}...` : text}
-                                        </div>
-                                    );
-                                })}
-                            </div>
+                      key={`header-${index}`}
+                      onClick={() =>
+                        setActiveColIndex(
+                          activeColIndex === index ? null : index
                         )
-                    )}
-                </div>
+                      }
+                      className={`
+                        border-t border-gray-300 px-4 py-2.5 text-left
+                        text-normal whitespace-nowrap leading-tight
+                        overflow-hidden text-ellipsis
+                        cursor-pointer select-none
+                        ${
+                          isColSelected
+                            ? 'border-b border-l border-r border-t-gray-500 border-r-gray-500'
+                            : 'border-b border-gray-300'
+                        }
+                        ${
+                          activeColIndex !== null && !isColSelected
+                            ? 'text-gray-300'
+                            : ''
+                        }
+                      `}
+                      style={{
+                        width: '160px',
+                        minWidth: '160px',
+                        maxWidth: '160px',
+                      }}
+                      title={String(value ?? '')}
+                    >
+                      {(() => {
+                        const v = String(value ?? '');
+                        return v.length > 20
+                          ? `${v.slice(0, 20)}...`
+                          : v;
+                      })()}
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
-            {/* Transposed detail panel — side panel when open */}
             {detailOpen && activeColIndex !== null && (() => {
-              const colName = String(transposedData[0]?.values[activeColIndex] ?? '');
               return (
-                <div className="shrink-0 w-80 flex flex-col overflow-hidden border-l border-gray-200 bg-white">
-                  <div className="flex items-center justify-between px-5 py-3 border-b border-gray-100 shrink-0">
-                    <span className="text-sm font-semibold text-gray-700">{colName}</span>
-                    <button onClick={() => setDetailOpen(false)} className="text-gray-400 hover:text-gray-600 transition text-base leading-none px-1" style={{ background: 'none', border: 'none', cursor: 'pointer' }}>✕</button>
-                  </div>
-                  <div className="flex-1 overflow-auto px-5 py-4">
-                    <div className="flex flex-col gap-4">
-                      {transposedData.map((row) => {
-                        const text = formatCellValue(row.field, row.values[activeColIndex] != null ? String(row.values[activeColIndex]) : '—');
-                        return (
-                          <div key={row.field} className="flex flex-col gap-0.5">
-                            <span className="text-[10px] font-medium text-gray-400 uppercase tracking-wider">{formatFieldName(row.field)}</span>
-                            <span className="text-xs text-gray-700">{text}</span>
-                          </div>
-                        );
-                      })}
+                <div className="bg-[#f6f6f6] min-h-full">
+                  <div className="flex-row gap-1 pr-20">
+                    
+                    <div className="w-1/3 p-10 py-12.5">
+                      <div className="text-3xl leading-8 font-bold uppercase">
+                        {nameVal}
+                      </div>
+
+                      <div className="pt-5 text-s0 font-normal">
+                        {descVal}
+                      </div>
                     </div>
+
+                    <div className="w-1/3 p-10 py-12.5">
+                      <div className="inline-flex flex-col justify-start gap-2.5">
+                        
+                        <div className="text-base leading-8 font-bold uppercase">
+                          Metadata
+                        </div>
+
+                        {[
+                          'Type',
+                          'Source Name',
+                          'Unit',
+                          'Reference Flag',
+                          'Reference Value',
+                          'Critical Data Element Flag',
+                          'Special Handling Category',
+                          'Type',
+                        ].map((label) => (
+                          <React.Fragment key={label}>
+                            <div>{label}</div>
+
+                            <div className="bg-white px-2.5 py-1.5 h-8 text-base font-semibold">
+                              {getField(label)}
+                            </div>
+                          </React.Fragment>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="w-1/3 p-10 py-12.5"></div>
                   </div>
                 </div>
               );
             })()}
 
-            {/* Detail button strip — always visible */}
-            <div className="shrink-0 flex flex-col items-center bg-white border-l border-gray-200" style={{ width: '64px' }}>
-              <div className="h-12 w-full border-b border-gray-200" />
-              <button
-                disabled={activeColIndex === null}
-                onClick={() => setDetailOpen(prev => !prev)}
-                className={`flex flex-col items-center gap-1.5 py-3 px-1 text-[11px] font-medium transition-colors ${
-                  activeColIndex !== null
-                    ? detailOpen
-                      ? 'text-blue-600 cursor-pointer'
-                      : 'text-gray-600 hover:text-gray-900 cursor-pointer'
-                    : 'text-gray-300 cursor-not-allowed'
-                }`}
-                style={{ background: 'none', border: 'none' }}
-              >
-                <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-                </svg>
-                Detail
-              </button>
-            </div>
+            {/* Body Row */}
+            {transposedData.map((row, rowIndex) =>
+              rowIndex === 0 ? null : (
+                <div
+                  key={row.field || rowIndex}
+                  className="flex"
+                >
+                  <div
+                    className={`
+                      border-t border-b-gray-200 border-r
+                      border-r-gray-300 px-4 py-2.5 text-xs font-normal
+                      truncate bg-white shrink-0 text-right
+                      ${
+                        activeColIndex !== null
+                          ? 'text-gray-300'
+                          : 'text-gray-300'
+                      }
+                    `}
+                    style={{
+                      width: '160px',
+                      minWidth: '160px',
+                      maxWidth: '160px',
+                    }}
+                    title={formatFieldName(row.field)}
+                  >
+                    {formatFieldName(row.field)}
+                  </div>
 
+                  {row.values.map((value, valueIndex) => {
+                    const rawText =
+                      value !== null ? String(value) : '';
+                    const text =
+                      formatCellValue(row.field, rawText);
+
+                    const isColSelected =
+                      activeColIndex === valueIndex;
+
+                    const isLastBodyRow =
+                      rowIndex === transposedData.length - 1;
+
+                    return (
+                      <div
+                        key={`${row.field}-${valueIndex}`}
+                        title={text}
+                        onClick={() =>
+                          setActiveColIndex(
+                            activeColIndex === valueIndex
+                              ? null
+                              : valueIndex
+                          )
+                        }
+                        className={`
+                          border-b border-gray-300 last:border-0
+                          px-4 py-2.5 text-xs whitespace-nowrap
+                          overflow-hidden shrink-0 cursor-pointer
+                          select-none
+                          ${
+                            isColSelected
+                              ? 'bg-white border-l border-r border-r-gray-500 border-gray-500'
+                              : isLastBodyRow
+                              ? 'border-b border-b-gray-500'
+                              : 'border-b border-b-gray-200'
+                          }
+                          ${
+                            activeColIndex !== null
+                              ? 'text-gray-300'
+                              : ''
+                          }
+                        `}
+                        style={{
+                          width: '160px',
+                          minWidth: '160px',
+                          maxWidth: '160px',
+                        }}
+                      >
+                        {text.length > 20
+                          ? `${text.slice(0, 20)}...`
+                          : text}
+                      </div>
+                    );
+                  })}
+                </div>
+              )
+            )}
+          </div>
+
+          {/* Details Sidebar Button - Hidden */}
+          <div
+            className="w-16 shrink-0 flex-col items-center pt-6 bg-white"
+            style={{
+              width: '74px',
+              visibility:
+                activeColIndex !== null
+                  ? 'visible'
+                  : 'hidden',
+            }}
+          >
+            <button
+              disabled={activeColIndex === null}
+              onClick={() =>
+                setDetailOpen((prev) => !prev)
+              }
+              className={`
+                flex flex-col items-center gap-1.5 py-2 px-1
+                text-[11px] font-medium transition-colors
+                ${
+                  activeColIndex !== null
+                    ? 'hover:text-gray-800 cursor-pointer'
+                    : 'text-gray-300 cursor-not-allowed'
+                }
+              `}
+            >
+              <svg
+                width="16"
+                height="16"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth="1.8"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M9 5H7a2 2 0 00-2 2v12..."
+                />
+              </svg>
+
+              Details
+            </button>
           </div>
         </div>
-      )}
 
-      {datasetSchema.length === 0 && (
-        <div className="flex-1 flex items-center justify-center text-sm text-gray-400">
-          No schema data available
-        </div>
-      )}
-
+        {datasetSchema.length === 0 && (
+          <div className="flex-1 flex items-center justify-center text-sm text-gray-400">
+            No schema data available
+          </div>
+        )}
+      </div>
     </div>
-  );
-}
+  </div>
+)}

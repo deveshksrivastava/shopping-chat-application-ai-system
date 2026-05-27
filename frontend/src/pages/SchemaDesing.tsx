@@ -492,9 +492,9 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                         minWidth: '160px',
                         maxWidth: '160px',
                         ...(isColSelected ? {
-                          borderTop: '2px solid #EF4444',
-                          borderLeft: '2px solid #EF4444',
-                          borderRight: '2px solid #EF4444',
+                          borderTop: '2px solid #818181',
+                          borderLeft: '2px solid #818181',
+                          borderRight: '2px solid #818181',
                           borderBottom: 'none',
                         } : {}),
                       }}
@@ -557,9 +557,9 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                               minWidth: '160px',
                               maxWidth: '160px',
                               ...(isColSelected ? {
-                                borderLeft: '2px solid #EF4444',
-                                borderRight: '2px solid #EF4444',
-                                borderBottom: isLastBodyRow ? '2px solid #EF4444' : '1px solid #e5e7eb',
+                                borderLeft: '2px solid #818181',
+                                borderRight: '2px solid #818181',
+                                borderBottom: isLastBodyRow ? '2px solid #818181' : '1px solid #e5e7eb',
                                 borderTop: 'none',
                               } : {}),
                             }}

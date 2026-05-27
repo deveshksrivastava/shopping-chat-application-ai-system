@@ -480,40 +480,37 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                 {transposedData[0]?.values.map((value, index) => {
                   const isColSelected = activeColIndex === index;
 
+                  const isLeftNeighbor = index === (activeColIndex ?? -1) - 1;
                   return (
                     <div
-                      className={`min-w-0 flex-1 items-center text-left border-t first:border-l last:border-r border-b border-gray-300 bg-[#EAEEFF]
-                        ${
-                          isColSelected
-                            ? 'border-t border-l border-t-gray-500 border-l-gray-500'
-                            : 'border-t border-gray-300'
-                        }`}
+                      key={index}
+                      className={`shrink-0 bg-[#EAEEFF] cursor-pointer overflow-hidden
+                        ${!isColSelected ? 'border-t border-b border-gray-300' : ''}
+                        ${!isColSelected && !isLeftNeighbor ? 'border-r border-gray-300' : ''}`}
+                      style={{
+                        width: '160px',
+                        minWidth: '160px',
+                        maxWidth: '160px',
+                        ...(isColSelected ? {
+                          borderTop: '2px solid #EF4444',
+                          borderLeft: '2px solid #EF4444',
+                          borderRight: '2px solid #EF4444',
+                          borderBottom: 'none',
+                        } : {}),
+                      }}
+                      title={String(value ?? '-')}
                       onClick={() =>
                         setActiveColIndex(
                           activeColIndex === index ? null : index
                         )
                       }
                     >
-                      <div
-                        key={index}
-                        className="flex min-w-0 flex-1 items-center text-left font-normal"
-                        style={{
-                          width: '160px',
-                          minWidth: '160px',
-                          maxWidth: '160px',
-                        }}
-                        title={String(value ?? '-')}
-                      >
-                        <span className="min-w-0 flex-1 overflow-hidden px-4 py-2.5 leading-tight text-ellipsis whitespace-nowrap cursor-pointer">
-                          {(() => {
-                            const v = String(value ?? '-');
-
-                            return v.length > 20
-                              ? `${v.slice(0, 20)}...`
-                              : v;
-                          })()}
-                        </span>
-                      </div>
+                      <span className="block min-w-0 overflow-hidden px-4 py-2.5 leading-tight text-ellipsis whitespace-nowrap">
+                        {(() => {
+                          const v = String(value ?? '-');
+                          return v.length > 20 ? `${v.slice(0, 20)}...` : v;
+                        })()}
+                      </span>
                     </div>
                   );
                 })}
@@ -551,29 +548,20 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                                   : valueIndex
                               )
                             }
-                            className={`px-4 py-2.5 ${
-                              isColSelected ? 'relative' : ''
-                            } text-xs whitespace-nowrap overflow-hidden shrink-0 select-none ${
-                              isColSelected
-                                ? 'bg-white border-l border-r-[#818181]'
-                                : ''
-                            } ${
-                              isLastBodyRow
-                                ? 'border-b border-b-[#818181]'
-                                : 'border-b border-b-gray-200'
-                            } border-r border-gray-300 last:border-r-0 ${
-                              activeColIndex !== null
-                                ? 'text-gray-300'
-                                : ''
-                            }`}
+                            className={`px-4 py-2.5 text-xs whitespace-nowrap overflow-hidden shrink-0 select-none cursor-pointer
+                              ${isColSelected ? 'bg-white' : 'border-b border-b-gray-200'}
+                              ${!isColSelected && valueIndex !== (activeColIndex ?? -1) - 1 ? 'border-r border-gray-300' : ''}
+                              ${activeColIndex !== null && !isColSelected ? 'text-gray-300' : ''}`}
                             style={{
                               width: '160px',
                               minWidth: '160px',
                               maxWidth: '160px',
-                              borderRightWidth:
-                                row.values.length - 1 === valueIndex
-                                  ? 'thin'
-                                  : 'none',
+                              ...(isColSelected ? {
+                                borderLeft: '2px solid #EF4444',
+                                borderRight: '2px solid #EF4444',
+                                borderBottom: isLastBodyRow ? '2px solid #EF4444' : '1px solid #e5e7eb',
+                                borderTop: 'none',
+                              } : {}),
                             }}
                           >
                             <span className="py-2.5 truncate flex-1 min-w-0">

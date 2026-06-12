@@ -80,6 +80,7 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 Edit `llm-chatbot-backend/.env` and set:
+
 - `LLM_PROVIDER=openai` (or `azure`)
 - `OPENAI_API_KEY=sk-...` — for OpenAI
 - OR Azure equivalents: `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_DEPLOYMENT_NAME`, `AZURE_OPENAI_EMBEDDING_DEPLOYMENT`

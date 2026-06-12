@@ -161,20 +161,6 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                   </div>
               </div>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
               {/* Table + detail button strip */}
               <div className="flex-1 min-h-0 flex overflow-hidden pr-8">
 
@@ -235,12 +221,12 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                                                       {[
                                                           'Type',
                                                           'Source Name',
-                                                          'Reference Flag',
-                                                          'Reference Value',
-                                                          'Critical Data Element Flag',
-                                                          'Special Handling Category',
-                                                          'Business Data Attribute',
-                                                          'Data Quality',
+                                                          // 'Reference Flag',
+                                                          // 'Reference Value',
+                                                          // 'Critical Data Element Flag',
+                                                          // 'Special Handling Category',
+                                                          // 'Business Data Attribute',
+                                                          // 'Data Quality',
                                                       ].map((label) => (
                                                           <React.Fragment key={label}>
                                                               <div>{label}</div>
@@ -435,37 +421,27 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
     {/* Table + rows and column / panels */}
     <div className="flex-1 min-h-0 flex overflow-hidden">
 
-      <div className="flex-1 min-w-0 flex flex-col overflow-hidden pl-6 pr-4">
-        <div
-          className={`flex overflow-hidden ${
-            detailOpen && activeColIndex !== null
-              ? 'shrink-0'
-              : 'flex-1'
-          }`}
-        >
+      <div className="flex-1 min-w-0 flex flex-col overflow-hidden pl-6 pr-4 ">
+        <div className={`flex overflow-hidden ${detailOpen && activeColIndex !== null ? 'shrink-0' : 'flex-1'}`}>
 
           {/* Fixed label column */}
-          <div
-            className="shrink-0 flex flex-col mt-10.5 border-t border-t-gray-200"
-            style={{
-              width: '160px',
-              minWidth: '160px',
-              maxWidth: '160px',
-            }}
-          >
+          <div className="shrink-0 flex flex-col mt-[42px] border-t border-t-gray-200" style={{ width: '160px', minWidth: '160px', maxWidth: '160px' }}>
+            {/* <div className="px-4 py-2.5 leading-tight bg-white border-r border-gray-300 shrink-0 opacity-0 select-none">
+              { ' ' }
+            </div> */}
 
-            {!detailOpen &&
-              transposedData.map((row, rowIndex) =>
-                rowIndex === 0 ? null : (
-                  <div
-                    key={row.field}
-                    className="border-b border-gray-200 border-r bg-white border-r-gray-200 border-l border-l-gray-200 px-4 py-2.5 text-xs font-normal truncate shrink-0 text-right"
-                    title={formatFieldName(row.field)}
-                  >
-                    {formatFieldName(row.field)}
-                  </div>
-                )
-              )}
+            {/* lable cell is hidden when details panel is open */}
+            {!(detailOpen && activeColIndex !== null) && transposedData.map((row, rowIndex) =>
+              rowIndex === 0 ? null : (
+                <div
+                  className={`border-b border-gray-200 border-r bg-white border-r-gray-200 border-l border-l-gray-200 px-4 py-2.5 text-xs font-normal truncate shrink-0 text-right
+                    ${activeColIndex !== null ? 'text-gray-300' : ''}`}
+                  title={formatFieldName(row.field)}
+                >
+                  {formatFieldName(row.field)}
+                </div>
+              )
+            )}
           </div>
 
           {/* Scrollable data columns */}
@@ -473,46 +449,50 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
             <div className="inline-flex flex-col min-w-max">
 
               {/* Header row */}
-              <div
-                className="sticky top-0 z-10 flex bg-gray-50"
-                style={{ boxShadow: 'inset-0 0 -1px #d1d5db' }}
-              >
-                {transposedData[0]?.values.map((value, index) => {
-                  const isColSelected = activeColIndex === index;
-
+              <div className="sticky top-0 z-10 flex bg-gray-50" style={{ boxShadow: 'inset-0 0 -1px #d1d5bd' }}>
+              {transposedData[0]?.values.map((value, index) => {
+                  const isColSelected = index === activeColIndex;
                   const isLeftNeighbor = index === (activeColIndex ?? -1) - 1;
+
+                  const isLast = index === transposedData[0]?.values.length - 1;
+                  const isSelected = activeColIndex === index;
+                  const isPrevToSelected = activeColIndex === index + 1;
+
+                  const showSeparator = !isLast && !isSelected && !isPrevToSelected;
+
                   return (
                     <div
                       key={index}
-                      className={`shrink-0 bg-[#EAEEFF] cursor-pointer overflow-hidden
-                        ${!isColSelected ? 'border-t border-b border-gray-300' : ''}
-                        ${!isColSelected && !isLeftNeighbor ? 'border-r border-gray-300' : ''}`}
+                      className={`shrink-0 bg-[#EAEEFF] cursor-pointer overflow-hidden hover:border-b hover:border-b-grey hover:border-l hover:border-r hover:border-gray-300 hover:border-l-grey hover:border-r-grey hover:border-t-grey
+                        ${isColSelected ? 'border-t border-b border-gray-300' : ''}
+                        ${isLeftNeighbor ? 'border-r border-gray-300' : ''}
+                      `}
                       style={{
-                        width: '160px',
-                        minWidth: '160px',
-                        maxWidth: '160px',
+                        width: '240px',
+                        minWidth: '240px',
                         ...(isColSelected ? {
                           borderTop: '2px solid #818181',
                           borderLeft: '2px solid #818181',
                           borderRight: '2px solid #818181',
-                          borderBottom: 'none',
-                        } : {}),
+                          borderBottom: '2px solid #9EA7D4'
+                        } : {})
                       }}
                       title={String(value ?? '-')}
-                      onClick={() =>
-                        setActiveColIndex(
-                          activeColIndex === index ? null : index
-                        )
-                      }
+                      onClick={() => { setActiveColIndex(activeColIndex === index ? null : index); setSelectedActiveColName(String(value ?? '-')) }}
                     >
-                      <span className="block min-w-0 overflow-hidden px-4 py-2.5 leading-tight text-ellipsis whitespace-nowrap">
-                        {(() => {
-                          const v = String(value ?? '-');
-                          return v.length > 20 ? `${v.slice(0, 20)}...` : v;
-                        })()}
-                      </span>
+                      <div key={index} className={`flex min-w-0 flex-1 items-center text-left font-normal
+                        ${showSeparator
+                          ? 'border-r border-mld-grey h-[28px] relative top-[6px]'
+                          : ''
+                        }`}
+                        style={{ width: '240px', minWidth: '240px', maxWidth: '240px' }} title={String(value ?? '-')}
+                      >
+                        <span className="block min-w-0 flex-1 overflow-hidden px-4 py-2.5 leading-tight text-ellipsis whitespace-nowrap cursor-pointer">
+                          {value}
+                        </span>
+                      </div>
                     </div>
-                  );
+                  )
                 })}
               </div>
 
@@ -520,59 +500,44 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
               {!detailOpen &&
                 transposedData.map((row, rowIndex) =>
                   rowIndex === 0 ? null : (
-                    <div key={row.field || rowIndex} className="flex">
-                      {row.values.map((value, valueIndex) => {
+           <div key={row.field || rowIndex} className="flex">
+          {row.values.map((value, valueIndex) => {
+            const rawText = value !== '' ? String(value) : '-';
+            const text = formatCellValue(row.field, rawText)
+            const isColSelected = activeColIndex === valueIndex;
+            const isLastBodyRow = rowIndex === transposedData.length - 1;
 
-                        const rawText =
-                          value != null ? String(value) : '';
+            return (
+              <div
+                key={`${row.field}-${valueIndex}`}
+                title={text}
+                onClick={() => { setActiveColIndex(activeColIndex === valueIndex ? null : valueIndex); setSelectedActiveColName(String(text ?? '-')) }}
+                className={`px-4 py-2.5 ${isColSelected ? 'relative' : ''} text-xs whitespace-nowrap overflow-hidden shrink-0 select-none ${isColSelected
+                  ? 'bg-e4-blue border-l-[#818181] border-r-[#818181] border-l border-r border-hidden'
+                  : 'bg-e4-blue border-l-[#818181]'
+                } ${isLastBodyRow
+                  ? 'border-b border-gray-300 last:border-r-0'
+                  : ''
+                } ${activeColIndex !== null ? 'text-gray-300' : ''}
+                `}
+                style={{ width: '240px', minWidth: '240px', maxWidth: '240px', borderRightWidth: row.values.length - 1 === valueIndex ? 'thin' : 'none' }}
+              >
+                {((
+                  valueIndex === row.values.length - 1 ||
+                  activeColIndex === valueIndex ||
+                  activeColIndex === valueIndex + 1
+                ) &&
+                  <div className="absolute right-0 ot-[4px] h-[75%] w-px bg-mld-grey -translate-y-1/2"></div>
+                )}
 
-                        const text = formatCellValue(
-                          row.field,
-                          rawText
-                        );
-
-                        const isColSelected =
-                          activeColIndex === valueIndex;
-
-                        const isLastBodyRow =
-                          rowIndex === transposedData.length - 1;
-
-                        return (
-                          <div
-                            key={`${row.field}-${valueIndex}`}
-                            title={text}
-                            onClick={() =>
-                              setActiveColIndex(
-                                activeColIndex === valueIndex
-                                  ? null
-                                  : valueIndex
-                              )
-                            }
-                            className={`px-4 py-2.5 text-xs whitespace-nowrap overflow-hidden shrink-0 select-none cursor-pointer
-                              ${isColSelected ? 'bg-white' : 'border-b border-b-gray-200'}
-                              ${!isColSelected && valueIndex !== (activeColIndex ?? -1) - 1 ? 'border-r border-gray-300' : ''}
-                              ${activeColIndex !== null && !isColSelected ? 'text-gray-300' : ''}`}
-                            style={{
-                              width: '160px',
-                              minWidth: '160px',
-                              maxWidth: '160px',
-                              ...(isColSelected ? {
-                                borderLeft: '2px solid #818181',
-                                borderRight: '2px solid #818181',
-                                borderBottom: isLastBodyRow ? '2px solid #818181' : '1px solid #e5e7eb',
-                                borderTop: 'none',
-                              } : {}),
-                            }}
-                          >
-                            <span className="py-2.5 truncate flex-1 min-w-0">
-                              {text.length > 20
-                                ? `${text.slice(0, 20)}...`
-                                : text}
-                            </span>
-                          </div>
-                        );
-                      })}
-                    </div>
+                <span className="py-2.5 truncate flex-1 min-w-0">
+                  {text.length > 30 ? `${text.slice(0, 30)}...` : text}
+                  {/* {text} */}
+                </span>
+              </div>
+            )
+          })}
+        </div>
                   )
                 )}
             </div>
@@ -608,54 +573,41 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
       </div>
     </div>
 
-    {/* Details panel - fills the area from top */}
+    {/* ---------------------------------------------------------------- */}
+    {/* Model Details - fills the area from top */}
     {detailOpen && activeColIndex !== null && (() => {
 
-      const norm = (s: string) =>
-        s.toLowerCase().replace(/[\s_-]+/g, '');
-
+      const norm = (s: string) => s.toLowerCase().replace(/[\s_]+/g, '_')
       const getVal = (key: string) => {
-        const row = transposedData.find(
-          (r) => norm(r.field) === norm(key)
-        );
-
-        if (!row) return '';
-
+        const row = transposedData.find(r => norm(r.field) === norm(key));
+        if (!row) return ''
         const v = row.values[activeColIndex];
+        return v !== null && String(v).trim() !== '' ? String(v) : ''
+      }
 
-        return v != null && String(v).trim() !== ''
-          ? String(v)
-          : '';
-      };
-
-      const titleVal = String(
-        transposedData[0]?.values[activeColIndex] ?? ''
-      );
-
-      const descVal = getVal('description');
+      const titleVal = String(transposedData[0]?.values[activeColIndex] ?? '')
+      const descVal = getVal('description')
 
       const fieldLables = [
         'Description',
         'Type',
         'Source Name',
-        'Unit',
-        'Reference Flag',
-        'Critical Data Element Flag',
-        'Special Handling Category',
-      ];
+        // 'Unit',
+        // 'Reference Flag',
+        // 'Critical Data Element Flag',
+        // 'Special Handling Category'
+      ]
 
       return (
         <div className="flex-1 min-h-0 flex overflow-hidden">
-
           <div
-            className="shrink-0 flex flex-col bg-white border-r pl-2.5 outline-1 outline-gray-50"
-            style={{
-              width: '160px',
-              minHeight: '160px',
-            }}
+            className="shrink-0 flex flex-col bg-white border-r pl-2.5 outline outline-1 outline-gray-50"
+            style={{ width: '160px', minHeight: '160px' }}
           >
             {fieldLables.map((label) => (
-              <div className="px-4 py-2.5 text-grey text-xs leading-4 border-b border-gray-100 text-right truncate select-none">
+              <div
+                className="px-4 py-2.5 text-grey text-xs leading-4 border-b border-gray-100 text-right truncate select-none"
+              >
                 {label}
               </div>
             ))}
@@ -663,59 +615,46 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
 
           <div className="flex-1 scroll-bar-schema bg-[#F6F6F6] h-[80%]">
             <div className="flex flex-row gap-1">
-
               <div className="w-1/3 p-10 py-12.5">
-                <div className="self-stretch h-64 pt-5 justify-start text-black text-sm font-normal">
-                  {descVal}
-                </div>
+                <div className="self-stretch justify-start text-black text-3xl font-bold uppercase leading-8 break-words break-all">{titleVal}</div>
+                {/* <div className="pt-5 text-sm font-normal">{descVal}</div> */}
+                <div className="self-stretch h-64 pt-5 justify-start text-black text-sm font-normal break-words break-all">{descVal}</div>
               </div>
-
               <div className="w-1/3 p-10 py-12.5">
                 <div className="inline-flex flex-col justify-start gap-2.5 w-full">
-
-                  <div className="text-base leading-8 font-bold uppercase">
-                    Metadata
-                  </div>
-
-                  {[
-                    'Type',
-                    'Source Name',
-                    'Reference Flag',
-                    'Reference Value',
-                    'Critical Data Element Flag',
-                    'Special Handling Category',
-                    'Business Data Attribute',
-                  ].map((lable) => (
-                    <React.Fragment key={lable}>
-
-                      <div className="h-4 inline-flex justify-start items-center">
-                        <div className="justify-start text-black text-sm font-normal leading-4">
-                          {lable}
+                  <div className="text-base leading-8 font-bold uppercase">Metadata</div>
+                  {
+                    [
+                      'Type',
+                      'Source Name',
+                      'Unit',
+                      // 'Reference Flag',
+                      // 'Reference Value',
+                      // 'Critical Data Element Flag',
+                      // 'Special Handling Category',
+                      // 'Business Data Attribute',
+                    ].map((lable) => (
+                      <React.Fragment key={lable}>
+                        <div className="h-4 inline-flex justify-start items-center">
+                          <div className="justify-start text-black text-sm font-normal leading-4">{lable}</div>
                         </div>
-                      </div>
 
-                      <div className="self-stretch h-9 px-2.5 py-1.5 bg-white rounded-sm shadow-[0px_2px_6px_0px_rgba(0,0,0,0.06)] inline-flex justify-start items-center">
-                        <div className="flex-1 justify-start text-black text-base font-semibold leading-4">
-                          {getVal(lable)}
+                        <div className="self-stretch min-h-9 px-2.5 py-1.5 bg-white rounded-sm shadow-[0px_2px_6px_0px_rgba(0,0,0,0.06)] inline-flex justify-start items-center gap-2.5">
+                          <div className="flex-1 justify-start text-black text-base font-semibold leading-4 break-words break-all">{getVal(lable).length ? getVal(lable) : '-'}</div>
                         </div>
-                      </div>
-
-                    </React.Fragment>
-                  ))}
-
+                      </React.Fragment>
+                    ))
+                  }
                 </div>
               </div>
-
               <div className="w-1/3 p-10 py-12.5">
                 &nbsp;
               </div>
-
             </div>
           </div>
         </div>
-      );
+      )
     })()}
-
     {datasetSchema.length === 0 && (
       <div className="flex-1 flex items-center justify-center text-sm text-gray-400">
         No schema data available

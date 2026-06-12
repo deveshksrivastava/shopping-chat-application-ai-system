@@ -1,0 +1,165 @@
+[     159ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[   76514ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[   76515ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[   80512ms] [ERROR] Each child in a list should have a unique "key" prop.%s%s See https://react.dev/link/warning-keys for more information. 
+
+Check the render method of `SchemaDesing`.  @ http://localhost:5173/@vite/client:509
+[  134248ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  134274ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  134274ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  136172ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  136185ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  136185ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  142533ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  142543ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  142543ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  143538ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  143548ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  143548ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  145320ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  145331ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  145331ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  146463ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  146473ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  146473ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  154448ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  154458ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  154458ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  155717ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  155727ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  155728ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  160866ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  160878ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  160878ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  162746ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  162756ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  162756ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  166881ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  166895ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  166895ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  168904ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  168918ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  168918ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  296047ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  296063ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  296063ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  366563ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  366575ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  366575ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  371567ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  371578ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  371578ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  376884ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  376895ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  376895ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  382583ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  382595ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  382596ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  387297ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  387307ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  387308ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  394368ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  394380ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  394381ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  398282ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  398297ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  398297ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  402553ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  402566ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  402566ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  405423ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  405435ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  405435ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  406392ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  406403ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  406403ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  409105ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  409117ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  409117ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  412740ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  412752ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  412753ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  414859ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  414870ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  414870ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  417476ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  417488ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  417488ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  420349ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  420363ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  420363ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  426233ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  426244ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  426244ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  428657ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  428669ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  428669ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  432038ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  432052ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  432052ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  433943ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  433956ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  433956ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  438083ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  438094ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  438094ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  438304ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  438316ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  438317ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  438412ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  438423ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  438423ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  438514ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  438524ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  438524ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  438623ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  438635ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  438635ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  471376ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  471389ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  471389ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  471571ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  471585ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  471585ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  471776ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  471786ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  471786ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  561261ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  561279ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  561280ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  561384ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  561398ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  561398ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  561681ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  561692ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  561692ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  574061ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  574072ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  574073ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  579222ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  579235ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  579235ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  596498ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  596511ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  596511ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  715265ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  715287ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  715287ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  726399ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  726410ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  726410ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  806041ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  806056ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  806056ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  973238ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  973261ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  973261ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  973463ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  973481ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  973481ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  979305ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  979322ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  979322ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[  981296ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[  981309ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[  981309ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509

@@ -163,3 +163,43 @@ Check the render method of `SchemaDesing`.  @ http://localhost:5173/@vite/client
 [  981296ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
 [  981309ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
 [  981309ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[ 1763555ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:5173/src/pages/SchemaDesing.tsx?t=1781267753408:0
+[ 1763557ms] [ERROR] [vite] Failed to reload /src/pages/SchemaDesing.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:509
+[ 2607592ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:968
+[ 2607926ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[ 2607945ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[ 2607945ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[ 5300746ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:5173/src/pages/SchemaDesing.tsx?t=1781271290598:0
+[ 5300747ms] [ERROR] [vite] Failed to reload /src/pages/SchemaDesing.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:509
+[ 5312020ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:5173/src/pages/SchemaDesing.tsx?t=1781271301883:0
+[ 5312020ms] [ERROR] [vite] Failed to reload /src/pages/SchemaDesing.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:509
+[ 6380948ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:968
+[ 6381323ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[ 6381345ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[ 6381345ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[15254528ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:5173/src/pages/SchemaDesing.tsx?t=1781281244380:0
+[15254530ms] [ERROR] [vite] Failed to reload /src/pages/SchemaDesing.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:509
+[15292749ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:5173/src/pages/SchemaDesing.tsx?t=1781281282597:0
+[15292749ms] [ERROR] [vite] Failed to reload /src/pages/SchemaDesing.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:509
+[15310909ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:5173/src/pages/SchemaDesing.tsx?t=1781281300764:0
+[15310909ms] [ERROR] [vite] Failed to reload /src/pages/SchemaDesing.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:509
+[15313529ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:5173/src/pages/SchemaDesing.tsx?t=1781281303388:0
+[15313530ms] [ERROR] [vite] Failed to reload /src/pages/SchemaDesing.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:509
+[16341876ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:5173/src/pages/SchemaDesing.tsx?t=1781282331740:0
+[16341876ms] [ERROR] [vite] Failed to reload /src/pages/SchemaDesing.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:509
+[17105693ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:968
+[17106223ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[17106254ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[17106255ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[19770873ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:968
+[19771153ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[19771186ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[19771186ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[20914150ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:968
+[20914400ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[20914416ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[20914416ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509
+[26944812ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:968
+[26945292ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ef835775:14337
+[26945331ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth @ http://localhost:5173/@vite/client:509
+[26945331ms] [ERROR] Invalid DOM property `%s`. Did you mean `%s`? stroke-linejoin strokeLinejoin @ http://localhost:5173/@vite/client:509

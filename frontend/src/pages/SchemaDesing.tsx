@@ -67,7 +67,7 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
     const norm = key.toLowerCase().replace(/[\s_]+/g, '_');
     if (norm === 'description') return 'calc((60% - 160px) * 0.7)';
     if (norm === 'type') return 'calc((60% - 160px) * 0.15)';
-    if (norm === 'source_name') return 'calc((60% - 160px) * 0.15)';
+    if (norm === 'source_name') return 'calc((100% - 160px) * 0.15)';
     return null;
   };
 
@@ -291,6 +291,7 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                                         </div>
                                     </div>)
                             })}
+                            <div className="flex-1 bg-gray-100 border-t border-b border-r border-gray-300" />
                         </div>
 
                         {/* row in normal view without first row */}
@@ -299,9 +300,9 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                           const isSelected = activeRowKey === String(rowIndex)
                           const hasSelection = activeRowKey !== null;
                           return (
-                            <div key={rowIndex} id="RowB4Select" 
+                            <div key={rowIndex} id="RowB4Select"
                               className={`flex relative border-y border-gray-300 min ${
-                              isSelected   ? "border-y border-mid-grey z-10"  : "border-r"}`}
+                              isSelected   ? "border-y border-mid-grey z-10"  : ""}`}
                               onClick={() => {
                                 if (isSelected) { setActiveRowKey(null); setDetailOpen(false) }
                                 else { setActiveRowKey(String(rowIndex)); setSelectedActiveRowName(nameVal) }
@@ -333,6 +334,9 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                                   </div>
                                 )
                               })}
+                              <div className={`flex-1 flex -mt-px -mb-px bg-gray-100 border-r border-gray-300 ${rowIndex === datasetSchema.length - 1 ? "border-b border-gray-300" : ""}`}>
+                                <div className="mt-[5px] mb-[5px] border-l border-mid-grey" />
+                              </div>
                             </div>
                           )
                         })}

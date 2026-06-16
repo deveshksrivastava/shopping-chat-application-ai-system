@@ -291,7 +291,7 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                                         </div>
                                     </div>)
                             })}
-                            <div className="flex-1 bg-gray-100 border-t border-b border-r border-gray-300" />
+                            <div className="flex-1 bg-gray-100 border-t border-r border-gray-300" />
                         </div>
 
                         {/* row in normal view without first row */}

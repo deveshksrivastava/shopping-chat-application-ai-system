@@ -300,19 +300,19 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                           const isSelected = activeRowKey === String(rowIndex)
                           const hasSelection = activeRowKey !== null;
                           return (
-                            <div key={rowIndex} id="RowB4Select"
-                              className={`flex relative border-y border-gray-300 min ${
-                              isSelected   ? "border-y border-mid-grey z-10"  : ""}`}
-                              onClick={() => {
-                                if (isSelected) { setActiveRowKey(null); setDetailOpen(false) }
-                                else { setActiveRowKey(String(rowIndex)); setSelectedActiveRowName(nameVal) }
-                              }}
-                            >
+                            <div key={rowIndex} id="RowB4Select" // className={`flex cursor-pointer relative ${
+                          className={`flex relative border-y z-10 border-gray-300 min
+                          ${isSelected ? 'border-y border-mid-gray z-10' : hasSelection ? 'opacity-50' : ''}`}
+                          onClick={() => {
+                            if (isSelected) { setActiveRowKey(null); setDetailOpen(false) }
+                            else { setActiveRowKey(String(rowIndex)); setSelectedActiveRowName(nameVal) }
+                          }}>
                               <div id="RowHeaderB4Sclt" className={`flex justify-end sticky left-0 z-10 px-5 py-1.5 items-center
                                 min-w-0 w-[160px] overflow-hidden text-right
-                                cursor-pointer font-normal text-xs border-t border-r border-l border-t-gray-300 text-wrap break-all
-                                border-r-gray-300 border-l-gray-300 bg-[#EAEFF]
-                                ${hasSelection && isSelected ? "opacity-50" : "bg-[#EAEFF] opacity-100"}`}
+                                cursor-pointer font-normal text-xs bordet-t border-r border-l border-t-gray-300 text-wrap break-all
+                                border-r-gray-300 border-b-gray-300 border-l-gray-300 bg-[#EAEEFF]
+                                ${isSelected?'border-gray-600 bg[#EAEFF]':hasSelection?'border-grey bg[#EAEFF] opacity-50':'border-gray-300 bg[#EAEFF]'}
+                                }`}
                                 title={nameVal}>
                                 {nameVal}
                               </div>
@@ -324,8 +324,10 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                                   <div
                                     key={key}
                                     title={text}
-                                    className={`text-xs flex-1 mt-[5px] mb-[5px] min-w-0 flex relative items-center ${i < dataColumnKeys.length - 1 ? "border-r border-mid-grey" : ""}
-                                    ${isSelected ? "bg-white" : ""}`}
+                                    className={` text-xs flex mt-[5px] mb-[5px] relative items-center ${i < dataColumnKeys.length - 1 ? 'border-r border-mid-gray' : ''}
+                                        ${isSelected ? 'bg-white' : ''}
+                                        ${fixedWidth ? 'shrink-0' : 'min-w-0 flex-1'}
+                                      `}
                                     style={ fixedWidth  ? {   width: fixedWidth, minWidth: fixedWidth, maxWidth: fixedWidth }    : undefined}
                                   >
                                     <span className={`px-4 py-1 truncate flex-1 min-w-0 ${hasSelection && !isSelected ? "text-grey" : ""}`}>
@@ -334,8 +336,8 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                                   </div>
                                 )
                               })}
-                              <div className={`flex-1 flex -mt-px -mb-px bg-gray-100 border-r border-gray-300 ${rowIndex === datasetSchema.length - 1 ? "border-b border-gray-300" : ""}`}>
-                                <div className="mt-[5px] mb-[5px] border-l border-mid-grey" />
+                              <div className={`flex-1 flex -mt-px -mb-px bg-gray-100 border-r border-gray-300 ${rowIndex === datasetSchema.length-1?'border-b border-gray-300':''}`}>
+                                  <div className="mt-[5px] mb-[5px] border-l border-mid-gray"></div>
                               </div>
                             </div>
                           )

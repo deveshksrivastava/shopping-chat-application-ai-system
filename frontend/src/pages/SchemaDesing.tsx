@@ -301,18 +301,16 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                           const hasSelection = activeRowKey !== null;
                           return (
                             <div key={rowIndex} id="RowB4Select" // className={`flex cursor-pointer relative ${
-                          className={`flex relative border-y z-10 border-gray-300 min
-                          ${isSelected ? 'border-y border-mid-gray z-10' : hasSelection ? 'opacity-50' : ''}`}
+                          className={`flex relative z-10`}
                           onClick={() => {
                             if (isSelected) { setActiveRowKey(null); setDetailOpen(false) }
                             else { setActiveRowKey(String(rowIndex)); setSelectedActiveRowName(nameVal) }
                           }}>
                               <div id="RowHeaderB4Sclt" className={`flex justify-end sticky left-0 z-10 px-5 py-1.5 items-center
                                 min-w-0 w-[160px] overflow-hidden text-right
-                                cursor-pointer font-normal text-xs bordet-t border-r border-l border-t-gray-300 text-wrap break-all
-                                border-r-gray-300 border-b-gray-300 border-l-gray-300 bg-[#EAEEFF]
-                                ${isSelected?'border-gray-600 bg[#EAEFF]':hasSelection?'border-grey bg[#EAEFF] opacity-50':'border-gray-300 bg[#EAEFF]'}
-                                }`}
+                                cursor-pointer font-normal text-xs border-t border-r border-l border-b text-wrap break-all
+                                bg-[#EAEEFF]
+                                ${isSelected ? 'border-gray-400' : hasSelection ? 'border-gray-300 opacity-50' : 'border-gray-300'}`}
                                 title={nameVal}>
                                 {nameVal}
                               </div>
@@ -324,21 +322,21 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                                   <div
                                     key={key}
                                     title={text}
-                                    className={` text-xs flex mt-[5px] mb-[5px] relative items-center ${i < dataColumnKeys.length - 1 ? 'border-r border-mid-gray' : ''}
-                                        ${isSelected ? 'bg-white' : ''}
+                                    className={` text-xs flex relative items-center
+                                        ${i < dataColumnKeys.length - 1 ? 'header-cell' : ''}
+                                        ${i === dataColumnKeys.length - 1 && isSelected ? 'border-r' : ''}
+                                        border-b ${isSelected ? 'border-t border-gray-400 bg-white' : 'border-gray-300'}
                                         ${fixedWidth ? 'shrink-0' : 'min-w-0 flex-1'}
                                       `}
                                     style={ fixedWidth  ? {   width: fixedWidth, minWidth: fixedWidth, maxWidth: fixedWidth }    : undefined}
                                   >
-                                    <span className={`px-4 py-1 truncate flex-1 min-w-0 ${hasSelection && !isSelected ? "text-grey" : ""}`}>
+                                    <span className={`px-4 py-2 truncate flex-1 min-w-0 ${hasSelection && !isSelected ? "text-gray-400" : ""}`}>
                                       {text}
                                     </span>
                                   </div>
                                 )
                               })}
-                              <div className={`flex-1 flex -mt-px -mb-px bg-gray-100 border-r border-gray-300 ${rowIndex === datasetSchema.length-1?'border-b border-gray-300':''}`}>
-                                  <div className="mt-[5px] mb-[5px] border-l border-mid-gray"></div>
-                              </div>
+                              <div className={`flex-1 flex bg-gray-100 border-r border-gray-300 ${rowIndex === datasetSchema.length-1?'border-b border-gray-300':''}`} />
                             </div>
                           )
                         })}

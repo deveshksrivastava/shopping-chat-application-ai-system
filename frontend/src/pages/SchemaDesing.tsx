@@ -296,52 +296,54 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
 
                         {/* row in normal view without first row */}
                         {datasetSchema.map((row, rowIndex) => {
-                          const nameVal = row[rowLabelKey] != null ? String(row[rowLabelKey]) : "-";
-                          const isSelected = activeRowKey === String(rowIndex)
-                          const hasSelection = activeRowKey !== null;
-                          return (
-                            <div key={rowIndex} id="RowB4Select" // className={`flex cursor-pointer relative ${
-                          className={`flex relative z-10`}
-                          onClick={() => {
-                            if (isSelected) { setActiveRowKey(null); setDetailOpen(false) }
-                            else { setActiveRowKey(String(rowIndex)); setSelectedActiveRowName(nameVal) }
-                          }}>
-                              <div id="RowHeaderB4Sclt" className={`flex justify-end sticky left-0 z-10 px-5 py-1.5 items-center
-                                min-w-0 w-[160px] overflow-hidden text-right
-                                cursor-pointer font-normal text-xs border-t border-r border-l border-b text-wrap break-all
-                                bg-[#EAEEFF]
-                                ${isSelected ? 'border-gray-400' : hasSelection ? 'border-gray-300 opacity-50' : 'border-gray-300'}`}
-                                title={nameVal}>
-                                {nameVal}
-                              </div>
-                              {dataColumnKeys.map((key, i) => {
-                                const rawText = row[key] != null ? String(row[key]) : "-";
-                                const text = formatCellValue(key, rawText)
-                                const fixedWidth = getColumnWidth(key);
-                                return (
-                                  <div
-                                    key={key}
-                                    title={text}
-                                    className={` text-xs flex relative items-center
-                                        ${i < dataColumnKeys.length - 1 ? 'header-cell' : ''}
-                                        ${i === dataColumnKeys.length - 1 && isSelected ? 'border-r' : ''}
-                                        border-b ${isSelected ? 'border-t border-gray-400 bg-white' : 'border-gray-300'}
-                                        ${fixedWidth ? 'shrink-0' : 'min-w-0 flex-1'}
-                                      `}
-                                    style={ fixedWidth  ? {   width: fixedWidth, minWidth: fixedWidth, maxWidth: fixedWidth }    : undefined}
-                                  >
-                                    <span className={`px-4 py-2 truncate flex-1 min-w-0 ${hasSelection && !isSelected ? "text-gray-400" : ""}`}>
-                                      {text}
-                                    </span>
-                                  </div>
-                                )
-                              })}
-                              <div className={`flex-1 flex bg-gray-100 border-r border-gray-300 ${rowIndex === datasetSchema.length-1?'border-b border-gray-300':''}`} />
-                            </div>
-                          )
-                        })}
+                  const nameVal = row[rowLabelKey] != null ? String(row[rowLabelKey]) : '-';
+                  const isSelected = activeRowKey === String(rowIndex)
+                  const hasSelection = activeRowKey !== null
+                  return (
+                    <div key={rowIndex} id="RowB4Select"
+                      className={`flex relative z-10`}
+                      onClick={() => {
+                        if (isSelected) { setActiveRowKey(null); setDetailOpen(false) }
+                        else { setActiveRowKey(String(rowIndex)); setSelectedActiveRowName(nameVal) }
+                      }}>
+                      <div id="RowHeaderB4Sclt"
+                        className={`flex justify-end sticky left-0 z-10 px-5 py-1.5 items-center
+                          min-w-0 w-[160px] overflow-hidden text-right
+                          cursor-pointer font-normal text-xs border-t border-r border-l border-b text-wrap break-all
+                          bg-[#EAEEFF]
+                          ${isSelected?'border-gray-400':hasSelection?'border-gray-300 opacity-50':'border-gray-300'}`}
+                        title={nameVal}
+                      >
+                        {nameVal}
                       </div>
-                    )}
+                      {dataColumnKeys.map((key, i) => {
+                        const rawText = row[key] != null ? String(row[key]) : '-';
+                        const text = formatCellValue(key, rawText)
+                        const fixedWidth = getColumnWidth(key);
+                        return (
+                          <div
+                            key={key}
+                            title={text}
+                            className={` text-xs flex relative items-center        I        .
+                                    ${i < dataColumnKeys.length - 1 ? 'header-cell' : ''}
+                                    ${i === dataColumnKeys.length - 1 && isSelected ? 'border-r' : ''}
+                                    border-b ${isSelected ? 'border-t border-gray-400 bg-white' : 'border-gray-300'}
+                                    ${fixedWidth ? 'shrink-0' : 'min-w-0 flex-1'}
+                                  `}
+                            style={fixedWidth ? { width: fixedWidth, minWidth: fixedWidth, maxWidth: fixedWidth } : undefined}
+                          >
+                            <span className={`px-4 py-2 truncate flex-1 min-w-0 ${hasSelection && !isSelected ? 'text-gray-400' : ''}`}>
+                              {text}
+                            </span>
+                          </div>
+                        )
+                      })}
+                      <div className={`flex-1 flex bg-gray-100 border-r border-gray-300 ${rowIndex === datasetSchema.length-1?'border-b border-gray-300':''}`}/>
+                    </div>
+                  )
+                })}
+                  </div>
+                )}
 
                 {/* Details button */}
                 <div className="flex w-16 shrink-0 flex-col items-center px-5 bg-white">

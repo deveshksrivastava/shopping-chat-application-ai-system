@@ -134,13 +134,12 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
               <div className="shrink-0 flex items-center pl-6 pr-24 bg-white">
                   <div style={{ width: '160px', minWidth: '160px' }} />
 
-                  <div className="flex flex-1 items-center justify-between border-t border-l border-r border-gray-300 px-3 py-2">
+                  <div className="flex flex-1 items-center justify-between border-t border-l border-r bg-gray-300 border-gray-300 px-3 py-2">
                       <button
                           onClick={onClose}
                           className="flex items-center gap-1.5 py-1 text-xs"
                       >
                           <FileIconHorizontalSchema p_color="black" width="18" height="18" />
-
                           <span className="text-base font-semibold uppercase">
                               {selectedDatasetItem?.title}
                           </span>

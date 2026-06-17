@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+/* ── Legacy JS config ──────────────────────────────────────────────────────
+   Loads tailwind.config.js (custom `colors`, etc.). Path is relative to this
+   CSS file, so the config one level up is "../tailwind.config.js".
+   ─────────────────────────────────────────────────────────────────────── */
+@config "../tailwind.config.js";
+
 /* ── Tailwind v4 source paths ──────────────────────────────────────────────
    The @tailwindcss/vite plugin auto-scans imports, but @source makes it
    explicit so no file is ever missed.
@@ -987,10 +993,36 @@
     content: '';
     position: absolute;
     right: 0;
-    top: 10px;      /* space from top */
-    bottom: 10px;   /* space from bottom */
-    width: 1px;
+    top: 6px;      /* space from top */
+    bottom: 6px;   /* space from bottom */
+    width: 0.8px;
     background-color: #C7C7C7;
+}
+
+/* Taller broken-line variant for the transpose header */
+.header-cell-tall::after {
+    top: 5px;
+    bottom: 5px;
+}
+
+.header-cell-normal {
+    position: relative;
+}
+
+.header-cell-normal::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 6px;      /* space from top */
+    bottom: 6px;   /* space from bottom */
+    width: 0.8px;
+    background-color: #C7C7C7;
+}
+
+/* Taller broken-line variant for the transpose header */
+.header-cell-tall-normal::after {
+    top: 5px;
+    bottom: 5px;
 }
 
 @media (min-width: 1900px) and (max-width: 2500px) {

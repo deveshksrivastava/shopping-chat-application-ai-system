@@ -302,6 +302,7 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                                   cursor-pointer font-normal text-xs border-t border-r border-l border-b text-wrap break-all
                                   bg-[#EAEEFF]
                                   ${isSelected?'border-gray-400 bg-[#EAEEFF]':hasSelection?'border-gray-300 opacity-50':'border-gray-300'}`}
+                                style={isSelected ? { boxShadow: 'inset 0 1px 0 0 #9ca3af, inset 0 -1px 0 0 #9ca3af, inset 1px 0 0 0 #9ca3af, inset -1px 0 0 0 #9ca3af' } : undefined}
                                 title={nameVal}
                               >
                                 {nameVal}
@@ -314,13 +315,21 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                                   <div
                                     key={key}
                                     title={text}
-                                    className={`px-4 py-1.5 text-xs flex relative items-center        I        .
-                                            ${i < dataColumnKeys.length - 1 ? 'header-cell-normal' : ''}
-                                            ${i === dataColumnKeys.length - 1 && isSelected ? 'border-r' : ''}
-                                            border-b ${isSelected ? 'border-t border-gray-400 bg-white' : 'border-gray-300'}
+                                    className={`px-4 py-1.5 text-xs flex relative items-center
+                                            header-cell-normal
+                                            ${isSelected ? 'bg-white' : 'border-b border-gray-300'}
                                             ${fixedWidth ? 'shrink-0' : 'min-w-0 flex-1'}
                                           `}
-                                    style={fixedWidth ? { width: fixedWidth, minWidth: fixedWidth, maxWidth: fixedWidth } : undefined}
+                                    style={{
+                                      ...(fixedWidth ? { width: fixedWidth, minWidth: fixedWidth, maxWidth: fixedWidth } : {}),
+                                      ...(isSelected
+                                        ? {
+                                            boxShadow:
+                                              'inset 0 1px 0 0 #9ca3af, inset 0 -1px 0 0 #9ca3af' +
+                                              (i === dataColumnKeys.length - 1 ? ', inset -1px 0 0 0 #9ca3af' : ''),
+                                          }
+                                        : {}),
+                                    }}
                                   >
                                     <span className={`py-1.5 truncate flex-1 min-w-0 ${hasSelection && !isSelected ? 'text-gray-400' : ''}`}>
                                       {text}

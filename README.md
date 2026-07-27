@@ -125,6 +125,9 @@ Frontend runs at: **http://localhost:5173**
 npm run dev
 # uvicorn app.main:app --reload
 # npm run de
+
+email - test@example.com
+password - password123
 ```
 
 ---

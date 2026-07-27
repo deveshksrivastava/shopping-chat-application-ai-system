@@ -65,11 +65,26 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
   const TABLE_ROW_WIDTH = 'calc(160px + (100% -160px) * 0.66)';
   const getColumnWidth = (key: string): string | null => {
     const norm = key.toLowerCase().replace(/[\s_]+/g, '_');
-    if (norm === 'description') return 'calc((60% - 160px) * 0.7)';
-    if (norm === 'type') return 'calc((60% - 160px) * 0.15)';
-    if (norm === 'source_name') return 'calc((100% - 160px) * 0.15)';
+    
+    if (norm === 'description') return 'max(calc((60% - 160px) * 0.7), 80px)';
+    if (norm === 'type') return 'max(calc((60% - 160px) * 0.15), 90px)';
+    if (norm === 'source_name') return 'max(calc((100% - 160px) * 0.15), 160px)';
     return null;
   };
+
+  // Description keeps its proportional width on wide screens but is allowed to
+  // grow into leftover space when the viewport shrinks; Type / Source Name stay fixed.
+  const getColumnStyle = (key: string): React.CSSProperties | undefined => {
+    const width = getColumnWidth(key);
+    if (!width) return undefined;
+    const norm = key.toLowerCase().replace(/[\s_]+/g, '_');
+    if (norm === 'description') return { flexGrow: 1, flexShrink: 0, flexBasis: width, minWidth: '80px' };
+    return { width, minWidth: width, maxWidth: width };
+  };
+
+  // Right-hand filler: present on wide screens (per design), collapses to zero
+  // before the data columns start losing space on smaller screens.
+  const FILLER_STYLE: React.CSSProperties = { flexGrow: 0, flexShrink: 1, flexBasis: 'max(0px, calc(100% - 1024px))', minWidth: 0 };
 
   const allKeys = datasetSchema.length > 0 ? Object.keys(datasetSchema[0]) : [];
   const rowLabelKey = allKeys[0] ?? '';
@@ -258,30 +273,36 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                                 className="sticky left-0 z-10 shrink-0 border-r border-r-gray-300 bg-white"
                                 style={{ width: '160px', minWidth: '160px', maxWidth: '160px' }}
                             />
-                            {dataColumnKeys.map((key, i, arr) => {
-                                const fixedWidth = getColumnWidth(key);
-                                return (
-                                    <div
-                                        className={`${fixedWidth ? 'shrink-0' : 'min-w-0 flex-1'} flex items-center border-t border-b border-r bg-light-grey
-                                        ${i < arr.length - 1 ? 'header-cell' : ''}`}
-                                        style={fixedWidth ? { width: fixedWidth, minWidth: fixedWidth, maxWidth: fixedWidth } : undefined}
-                                    >
-                                        <div
-                                            key={key}
-                                            className={`flex min-w-0 flex-1 items-center font-normal`}
-                                            style={{
-                                                width: '450px',
-                                                minWidth: '450px',
+                               {dataColumnKeys.map((key, i, arr) => {
+                                console.log("key", key)
 
-                                            }}
-                                        >
-                                            <span className="min-w-0 flex-1 overflow-hidden px-4 py-2.5 leading-tight text-wrap">
-                                                {key}
-                                            </span>
-                                        </div>
-                                    </div>)
-                            })}
-                            <div className="flex-1 bg-gray-100 border-t border-r border-gray-300" />
+                                const fixedWidth = getColumnWidth(key);
+
+                                return (
+                                  <div
+                                    className={`${
+                                      fixedWidth ? 'shrink-0' : 'min-w-0 flex-1'
+                                    } flex items-center border-t border-b bg-[#f6f6f6]
+                                    ${i < arr.length - 1 ? 'header-cell' : 'border-r'}`}
+                                    style={getColumnStyle(key)}
+                                  >
+                                    <div
+                                      key={key}
+                                      className={'flex min-w-0 flex-1 items-center font-normal'}
+
+                                      // style={{
+                                      //   width: '450px',
+                                      //   minWidth: '450px',
+                                      // }}
+                                    >
+                                      <span className="min-w-0 flex-1 text-[14px] overflow-hidden px-4 py-2.5 leading-tight text-wrap">
+                                        {key}
+                                      </span>
+                                    </div>
+                                  </div>
+                                );
+                              })}
+                            <div className="bg-gray-100 border-t border-r border-gray-300" style={FILLER_STYLE} />
                         </div>
 
                         {/* row in normal view without first row */}
@@ -298,7 +319,7 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                               }}>
                               <div id="RowHeaderB4Sclt"
                                 className={`flex justify-end sticky left-0 z-10 px-5 py-1.5 items-center
-                                  min-w-0 w-[160px] overflow-hidden text-right
+                                  shrink-0 w-[160px] overflow-hidden text-right
                                   cursor-pointer font-normal text-xs border-t border-r border-l border-b text-wrap break-all
                                   bg-[#EAEEFF]
                                   ${isSelected?'border-gray-400 bg-[#EAEEFF]':hasSelection?'border-gray-300 opacity-50':'border-gray-300'}`}
@@ -316,12 +337,12 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                                     key={key}
                                     title={text}
                                     className={`px-4 py-1.5 text-xs flex relative items-center
-                                            header-cell-normal
+                                            ${i < dataColumnKeys.length - 1 ? 'header-cell-normal' : isSelected ? '' : 'border-r border-gray-300'}
                                             ${isSelected ? 'bg-white' : 'border-b border-gray-300'}
                                             ${fixedWidth ? 'shrink-0' : 'min-w-0 flex-1'}
                                           `}
                                     style={{
-                                      ...(fixedWidth ? { width: fixedWidth, minWidth: fixedWidth, maxWidth: fixedWidth } : {}),
+                                      ...(getColumnStyle(key) ?? {}),
                                       ...(isSelected
                                         ? {
                                             boxShadow:
@@ -337,7 +358,7 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                                   </div>
                                 )
                               })}
-                              <div className={`flex-1 flex bg-gray-100 border-r border-gray-300 ${rowIndex === datasetSchema.length-1?'border-b border-gray-300':''}`}/>
+                              <div className={`flex bg-gray-100 border-r border-gray-300 ${rowIndex === datasetSchema.length-1?'border-b border-gray-300':''}`} style={FILLER_STYLE}/>
                             </div>
                           )
                         })}

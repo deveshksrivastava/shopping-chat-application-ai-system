@@ -20,7 +20,6 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
   const [activeRowKey, setActiveRowKey] = useState<string | null>(null);
   const [activeColIndex, setActiveColIndex] = useState<number | null>(null);
   const [detailOpen, setDetailOpen] = useState(false);
-  const [selectedActiveColName, setSelectedActiveColName] = useState('')
   const selectedDatasetItem = selectedItem && typeof selectedItem === 'object' ? selectedItem : null;
 
   const formatFieldName = (field: string) =>
@@ -91,6 +90,14 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
   const rowLabelKey = allKeys[0] ?? '';
   const dataColumnKeys = allKeys.slice(1);
 
+  // Breadcrumb label is derived from the selection index, never stored alongside
+  // it: every cell in a column selects that whole column, so the label always
+  // comes from the column's header cell, whichever cell was clicked.
+  const selectedColName =
+    activeColIndex !== null ? String(transposedData[0]?.values[activeColIndex] ?? '') : '';
+  const selectedRowName =
+    activeRowKey !== null ? String(datasetSchema[Number(activeRowKey)]?.[rowLabelKey] ?? '') : '';
+
   return (
     <div
       className={`fixed inset-x-0 bottom-0 z-30 flex flex-col transition-transform duration-300 ease-out shadow-2xl ${
@@ -125,7 +132,7 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
               </span>
               {(activeRowKey !== null || activeColIndex !== null )&& <>
                 <span>/</span>
-                <span>{isTransposed ? selectedActiveColName: selectedActiveRowName}</span>
+                <span>{isTransposed ? selectedColName : selectedRowName}</span>
               </>}
           </div>
 
@@ -218,7 +225,6 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                                         setDetailOpen(false);
                                       } else {
                                         setActiveRowKey(String(rowIndex));
-                                        setSelectedActiveRowName(nameVal);
                                       }
                                     }}
                                   >
@@ -320,7 +326,7 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                               className={`flex relative z-10`}
                               onClick={() => {
                                 if (isSelected) { setActiveRowKey(null); setDetailOpen(false) }
-                                else { setActiveRowKey(String(rowIndex)); setSelectedActiveRowName(nameVal) }
+                                else { setActiveRowKey(String(rowIndex)) }
                               }}>
                               <div id="RowHeaderB4Sclt"
                                 className={`flex justify-end sticky left-0 z-10 px-5 py-1.5 items-center
@@ -508,7 +514,7 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                             } : {})
                           }}
                           title={String(value ?? '-')}
-                          onClick={() => { setActiveColIndex(activeColIndex === index ? null : index); setSelectedActiveColName(String(value ?? '-')) }}
+                          onClick={() => setActiveColIndex(activeColIndex === index ? null : index)}
                         >
                           <div key={index} className="flex min-w-0 flex-1 items-center text-left font-normal"
                             style={{ width: '450px', minWidth: '450px', maxWidth: '450px' }} title={String(value ?? '-')}>
@@ -546,10 +552,9 @@ export default function SchemaDesing({ isOpen, onClose, selectedItem }: DatasetS
                               <div
                                 key={`${row.field}-${valueIndex}`}
                                 title={text}
-                                onClick={() =>{
-                                  setActiveColIndex(activeColIndex === valueIndex? null: valueIndex);
-                                  setSelectedActiveColName(String(text??''));
-                                }}
+                                onClick={() =>
+                                  setActiveColIndex(activeColIndex === valueIndex ? null : valueIndex)
+                                }
                                 className={`px-4 py-2.5 ${isColSelected ? 'relative':''} text-xs whitespace-nowrap overflow-hidden shrink-0 select-none cursor-pointer
                                   ${isColSelected ? `bg-white border-l border-r border-l-[#818181] border-r-[2px] border-l-[2px] border-r-[#818181]
                                     ${isLastBodyRow 

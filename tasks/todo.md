@@ -1,3 +1,70 @@
+# Round 7 (current): breadcrumb must always name the selected column/row
+
+Bug: in transposed view, clicking a body cell (Description / Type / Source
+Name) rewrites the breadcrumb to that cell's own text instead of keeping the
+column header ("Customer ID888").
+
+Root cause: the breadcrumb reads one state var, `selectedActiveColName`, but
+the two click handlers write different values into it — the header handler
+(`:511`) writes the column header, the body-cell handler (`:551`) writes the
+clicked cell's text. The name is tracked in a state var parallel to
+`activeColIndex` instead of being derived from it, so the two can disagree.
+
+Same root cause produced a latent crash on the normal-view side:
+`selectedActiveRowName` / `setSelectedActiveRowName` (`:128`, `:221`, `:323`)
+are never declared — `ReferenceError` on row click in normal view, and
+`tsc -p tsconfig.app.json` fails.
+
+Confirmed decision: breadcrumb always shows the column header, for both the
+header cell and any body cell in that column.
+
+## Todos
+
+- [x] Derive `selectedColName` from `activeColIndex` (read
+      `transposedData[0].values[activeColIndex]`) instead of storing it.
+- [x] Derive `selectedRowName` from `activeRowKey` (read
+      `datasetSchema[activeRowKey][rowLabelKey]`) instead of storing it.
+- [x] Delete the `selectedActiveColName` state and all four setter calls
+      (`:511`, `:551`, `:221`, `:323`), including the undeclared
+      `setSelectedActiveRowName` ones.
+- [x] Point the breadcrumb (`:128`) at the two derived values.
+- [x] Verify: `npx tsc -p tsconfig.app.json --noEmit` clean for
+      SchemaDesing.tsx, and check both views in the browser.
+
+## Round 7 review
+
+All changes in `frontend/src/pages/SchemaDesing.tsx` (net -6 lines):
+
+1. Deleted the `selectedActiveColName` state. Both breadcrumb labels are now
+   derived next to `rowLabelKey`: `selectedColName` reads the header row
+   (`transposedData[0].values[activeColIndex]`), `selectedRowName` reads
+   `datasetSchema[Number(activeRowKey)][rowLabelKey]`.
+2. Removed all four setter calls. The click handlers now do one thing —
+   set the selection index — so no handler can write a divergent label.
+3. Breadcrumb reads the two derived values.
+
+Selection/outline behaviour is unchanged, including click-to-deselect: a
+click on any cell of the already-selected column still clears it.
+
+Also fixed as a direct consequence (not a separate change): the undeclared
+`selectedActiveRowName` / `setSelectedActiveRowName` were the last
+references removed, so normal view no longer throws `ReferenceError` on row
+click and `tsconfig.app.json` no longer reports TS2552 for this file.
+
+Verified: `npx tsc -p tsconfig.app.json --noEmit` — all three `Cannot find
+name` errors gone. Browser (localhost:5173/categories-demo): clicked the
+"Source Name" cell under Account Balance → breadcrumb "Account Balance";
+clicked the "Description" cell under Email Address → breadcrumb "Email
+Address"; normal view row click → breadcrumb "Meter Reading", no console
+error.
+
+Left alone (pre-existing, out of scope): unused `TABLE_ROW_WIDTH` and
+`titleVal`, string `width`/`height` props on `FileIconHorizontalSchema`,
+the `console.log("key", key)` debug line, and React duplicate-key warnings
+in the transposed label column.
+
+---
+
 # Fix normal-view column widths in SchemaDesing.tsx
 
 Goal: match the reference screenshot — Description column large, Type and

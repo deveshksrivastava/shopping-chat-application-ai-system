@@ -15,6 +15,70 @@ A full-stack e-commerce application built with **FastAPI** (Python) on the backe
 
 ---
 
+## Architecture
+
+```mermaid
+flowchart LR
+    U(["👤 Shopper<br/>(Browser)"])
+
+    subgraph FE["Frontend · React 19 + TypeScript + Vite · :5173"]
+        UI["Pages & Components<br/>(React Router v7)"]
+        API["Axios API service layer"]
+        CW["Chat widget"]
+        UI --> API
+        UI --> CW
+    end
+
+    subgraph SHOP["E-commerce API · FastAPI · :8000"]
+        EP["REST endpoints<br/>products · cart · orders"]
+        DB[("SQLite<br/>ecommerce.db")]
+        EP --> DB
+    end
+
+    subgraph BOT["LLM Chatbot Backend · FastAPI + LangGraph · :8002"]
+        SUP{{"Supervisor / Router agent"}}
+        PA["Product search agent<br/>(RAG)"]
+        OA["Order & cart agent<br/>(tools)"]
+        GA["General Q&A agent"]
+        SUP --> PA
+        SUP --> OA
+        SUP --> GA
+    end
+
+    subgraph AZ["Azure"]
+        AOAI["Azure OpenAI<br/>(chat + embeddings)"]
+        VDB[("ChromaDB<br/>on Azure Files")]
+        KV["Key Vault<br/>(secrets)"]
+        LA["Logic Apps<br/>(order confirmation)"]
+        ENTRA["Entra ID<br/>(authentication)"]
+    end
+
+    LS["LangSmith<br/>(tracing)"]
+
+    U --> UI
+    API -- "HTTP/JSON" --> EP
+    CW -- "chat messages" --> SUP
+    PA -- "similarity search" --> VDB
+    PA --> AOAI
+    GA --> AOAI
+    SUP --> AOAI
+    OA -- "tool calls" --> EP
+    EP -- "order placed" --> LA
+    U -. "sign-in" .-> ENTRA
+    BOT -. "secrets" .-> KV
+    BOT -. "traces" .-> LS
+```
+
+**How it fits together**
+
+- **Frontend (:5173)** — React/TypeScript SPA. Shopping pages call the e-commerce API through an Axios service layer; the chat widget talks to the chatbot backend.
+- **E-commerce API (:8000)** — FastAPI service owning products, cart and orders, persisted in SQLite. Placing an order triggers an Azure Logic App (HTTP trigger) for order confirmation.
+- **LLM Chatbot Backend (:8002)** — LangGraph supervisor/router that hands each message to a specialist agent: RAG product search over ChromaDB, an order/cart agent that calls the e-commerce API as tools, and a general Q&A agent. All use Azure OpenAI.
+- **Azure** — images in ACR, deployed to ACI/App Service; ChromaDB persisted on Azure Files; secrets in Key Vault; Entra ID for authentication.
+- **Observability** — LangSmith tracing (`LANGCHAIN_TRACING_V2=true`).
+
+---
+
 ## Project Structure Demo
 
 ```

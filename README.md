@@ -8,10 +8,15 @@ A full-stack e-commerce application built with **FastAPI** (Python) on the backe
 
 | Layer     | Technology                          |
 |-----------|-------------------------------------|
+| AI / LLM  | Azure OpenAI (GPT chat + embeddings) |
+| Agents    | LangChain, LangGraph (supervisor/router multi-agent) |
+| Vector DB | ChromaDB (RAG product search)        |
+| Observability | LangSmith (tracing & evaluation) |
 | Backend   | Python, FastAPI, SQLite, Uvicorn    |
 | Frontend  | React 19, TypeScript, Vite, Axios   |
 | Routing   | React Router v7                     |
 | Styling   | Plain CSS (global stylesheet)       |
+
 
 ---
 

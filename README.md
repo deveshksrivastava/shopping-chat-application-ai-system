@@ -207,21 +207,4 @@ The database is seeded automatically on first run:
 
 A RAG-powered (Retrieval-Augmented Generation) AI shopping assistant built with FastAPI (SSE streaming) on the backend and React + TypeScript on the frontend.
 
----
 
-## Overview
-
-The chat feature lets users ask natural-language questions about the store's products. The AI assistant responds with live-streamed answers grounded in the actual product catalog fetched from the database at request time.
-
-```
-User types message
-    → POST /chat  (with session_id)
-        → Fetch live product catalog from SQLite  (RAG context)
-        → Fetch last 20 conversation turns from SQLite  (memory)
-        → Call OpenAI / Azure OpenAI with streaming
-            → Tokens streamed back via SSE  (Server-Sent Events)
-                → Frontend renders tokens token-by-token
-        → Full assistant reply saved to SQLite
-```
-
----
